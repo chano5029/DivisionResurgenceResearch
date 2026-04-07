@@ -3,434 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Division Resurgence 런칭 성과 분석 보고서 (통합)</title>
+<title>The Division Resurgence 런칭 성과 분석 보고서</title>
 <style>
-
 :root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --border: #e0e3e8;
-  --text: #1a1a2e;
-  --text-secondary: #4a4a6a;
-  --text-muted: #7c7c9a;
-  --accent: #e36414;
-  --accent-hover: #c4540f;
-  --accent-light: #fef3ec;
-  --accent-bg: rgba(227,100,20,0.06);
-  --header-bg: #1a1a2e;
-  --nav-bg: #ffffff;
-  --nav-width: 260px;
-  --tag-fact: #198754;
-  --tag-estimate: #0d6efd;
-  --tag-opinion: #6f42c1;
-  --tag-internal: #dc3545;
-  --severity-high: #dc3545;
-  --severity-mid: #fd7e14;
-  --positive: #198754;
-  --star: #f59f00;
-  --detail-bg: #f0f4ff;
-  --detail-border: #c5d4f7;
+  --bg:#f5f6f8; --surface:#fff; --border:#e0e3e8;
+  --text:#1a1a2e; --text-sec:#4a4a6a; --text-muted:#7c7c9a;
+  --accent:#e36414; --accent-hover:#c4540f; --accent-light:#fef3ec;
+  --header-bg:#1a1a2e;
+  --detail-accent:#3b4cca; --detail-bg:#f0f4ff; --detail-border:#c5d4f7;
+  --verify-accent:#198754; --verify-bg:#f0faf4; --verify-border:#b2dfce;
+  --nav-w:240px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.72;font-size:14.5px}
+
+/* HEADER */
+.report-header{background:var(--header-bg);color:#e6e6e6;padding:36px 28px 30px;position:relative;overflow:hidden}
+.report-header::after{content:'';position:absolute;top:-30%;right:-8%;width:400px;height:400px;background:radial-gradient(circle,rgba(227,100,20,.12) 0%,transparent 70%);border-radius:50%}
+.header-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.header-label{display:inline-block;background:var(--accent);color:#fff;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:3px;margin-bottom:12px}
+.header-title{font-size:26px;font-weight:800;line-height:1.3;color:#fff;margin-bottom:4px}
+.header-subtitle{font-size:14px;color:#adb5bd;margin-bottom:16px}
+.header-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:11.5px;color:#868e96}
+.header-meta strong{color:#ced4da;font-weight:600}
+
+/* LAYOUT */
+.layout{display:flex;max-width:1280px;margin:0 auto;min-height:calc(100vh - 140px)}
+
+/* SIDEBAR */
+.sidebar{width:var(--nav-w);flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:14px 0;font-size:12.5px;z-index:50}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:#ccc;border-radius:3px}
+.nav-group-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--text-muted);padding:10px 14px 4px}
+.nav-item{display:flex;align-items:center;gap:6px;padding:6px 14px;color:var(--text-sec);text-decoration:none;border-left:3px solid transparent;transition:all .12s;cursor:pointer;user-select:none}
+.nav-item:hover{color:var(--accent);background:var(--accent-light);border-left-color:var(--accent)}
+.nav-item.active{color:var(--accent);background:var(--accent-light);border-left-color:var(--accent);font-weight:700}
+.nav-code{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#eee;color:var(--text-sec);font-size:10px;font-weight:700;border-radius:4px;flex-shrink:0}
+.nav-item.active .nav-code{background:var(--accent);color:#fff}
+.nav-divider{height:1px;background:var(--border);margin:8px 14px}
+
+/* MOBILE TOPBAR */
+.mobile-bar{display:none;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 16px;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
+.mob-tab{display:inline-block;padding:6px 12px;margin-right:4px;font-size:12px;color:var(--text-sec);text-decoration:none;border-radius:6px;background:#f1f3f5;cursor:pointer;user-select:none}
+.mob-tab.active{background:var(--accent);color:#fff;font-weight:700}
+
+/* MAIN */
+.main-content{flex:1;min-width:0;padding:20px 28px 60px}
+
+/* PAGE CONTAINERS */
+.page{animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* PAGE HEADER for details */
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.page-badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:4px;letter-spacing:.5px}
+.badge-detail{background:var(--detail-accent);color:#fff}
+.badge-verify{background:var(--verify-accent);color:#fff}
+.page-back .back-link{font-size:12.5px;color:var(--text-muted);cursor:pointer;user-select:none}
+.page-back .back-link:hover{color:var(--accent)}
+
+/* FOOTER NAV */
+.page-footer-nav{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);text-align:center}
+.btn-back{display:inline-block;padding:8px 20px;background:var(--accent-light);color:var(--accent-hover);font-size:13px;font-weight:600;text-decoration:none;border-radius:6px;border:1px solid rgba(227,100,20,.2);cursor:pointer;user-select:none}
+.btn-back:hover{background:var(--accent);color:#fff}
+
+/* CONTENT STYLING */
+.page h1{font-size:21px;font-weight:800;margin:24px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--accent);color:var(--text)}
+.page h2{font-size:18px;font-weight:700;margin:22px 0 12px;color:var(--text)}
+.page h3{font-size:15px;font-weight:700;margin:18px 0 8px;color:var(--text)}
+.page h4{font-size:13.5px;font-weight:700;margin:14px 0 6px;color:var(--text-sec)}
+.page p{margin:6px 0}
+.page ul,.page ol{padding-left:22px;margin:6px 0}
+.page li{margin-bottom:3px}
+.page table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:13.5px}
+.page thead th{background:#f1f3f5;font-weight:700;text-align:left;padding:8px 10px;border-bottom:2px solid var(--border);font-size:12.5px;color:var(--text-muted)}
+.page td{padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+.page tr:last-child td{border-bottom:none}
+.page tbody tr:hover{background:rgba(227,100,20,.03)}
+.page blockquote{border-left:4px solid var(--accent);background:var(--accent-light);padding:10px 14px;margin:10px 0;font-size:14px;color:var(--text-sec)}
+.page hr{border:none;border-top:1px solid var(--border);margin:22px 0}
+.page a{color:var(--accent);text-decoration:none;font-weight:600}
+.page a:hover{text-decoration:underline}
+.page strong{font-weight:700}
+.page code{background:#f1f3f5;padding:2px 6px;border-radius:3px;font-size:13px}
+.page pre{background:#f8f9fa;padding:14px;border-radius:6px;overflow-x:auto;font-size:13px;margin:8px 0;border:1px solid var(--border)}
+
+/* page-link in main report */
+.page-link{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;background:var(--accent-light);color:var(--accent-hover)!important;font-size:13px;border-radius:5px;border:1px solid rgba(227,100,20,.15);transition:all .12s}
+.page-link:hover{background:var(--accent);color:#fff!important;text-decoration:none!important}
+
+/* Detail page accents */
+#page-detail-A h1,#page-detail-B h1,#page-detail-C h1,#page-detail-D h1,
+#page-detail-E h1,#page-detail-F h1,#page-detail-G h1,#page-detail-H h1,
+#page-detail-I h1,#page-detail-J h1,#page-detail-K h1,#page-detail-L h1{
+  border-bottom-color:var(--detail-accent);color:var(--detail-accent)}
+#page-detail-A h2,#page-detail-B h2,#page-detail-C h2,#page-detail-D h2,
+#page-detail-E h2,#page-detail-F h2,#page-detail-G h2,#page-detail-H h2,
+#page-detail-I h2,#page-detail-J h2,#page-detail-K h2,#page-detail-L h2{
+  color:var(--detail-accent)}
+
+#page-verify-V1 h1,#page-verify-V2 h1{border-bottom-color:var(--verify-accent);color:var(--verify-accent)}
+#page-verify-V1 h2,#page-verify-V2 h2{color:var(--verify-accent)}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .sidebar{display:none}
+  .mobile-bar{display:block}
+  .main-content{padding:14px 16px 40px}
+}
+@media print{
+  .sidebar,.mobile-bar,.page-header,.page-footer-nav{display:none}
+  .page{display:block!important}
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
-
-body {
-  font-family: 'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.75;
-  font-size: 14.5px;
-}
-
-/* ─── HEADER ─── */
-.report-header {
-  background: var(--header-bg);
-  color: #e6e6e6;
-  padding: 44px 32px 36px;
-  position: relative;
-  overflow: hidden;
-  z-index: 100;
-}
-.report-header::after {
-  content:'';
-  position:absolute;
-  top:-30%;right:-8%;
-  width:420px;height:420px;
-  background:radial-gradient(circle,rgba(227,100,20,.12) 0%,transparent 70%);
-  border-radius:50%;
-}
-.header-inner {
-  max-width:1200px;
-  margin:0 auto;
-  position:relative;
-  z-index:1;
-}
-.header-label {
-  display:inline-block;
-  background:var(--accent);
-  color:#fff;
-  font-size:10px;font-weight:700;
-  letter-spacing:1.5px;text-transform:uppercase;
-  padding:3px 10px;border-radius:3px;
-  margin-bottom:14px;
-}
-.header-title { font-size:30px;font-weight:800;line-height:1.3;margin-bottom:6px;color:#fff; }
-.header-subtitle { font-size:15px;color:#adb5bd;margin-bottom:20px; }
-.header-meta { display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:#868e96; }
-.header-meta strong { color:#ced4da;font-weight:600; }
-
-/* ─── LAYOUT ─── */
-.layout {
-  display: flex;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-/* ─── SIDEBAR ─── */
-.sidebar {
-  width: var(--nav-width);
-  flex-shrink: 0;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  background: var(--nav-bg);
-  border-right: 1px solid var(--border);
-  padding: 16px 0;
-  font-size: 12.5px;
-  z-index: 50;
-}
-.sidebar::-webkit-scrollbar { width:5px; }
-.sidebar::-webkit-scrollbar-thumb { background:#ccc;border-radius:3px; }
-
-.nav-group { margin-bottom: 8px; }
-.nav-group-title {
-  font-size:10px;font-weight:700;
-  text-transform:uppercase;letter-spacing:1.2px;
-  color:var(--text-muted);
-  padding:10px 16px 4px;
-}
-.sidebar a {
-  display:block;
-  padding:5px 16px 5px 20px;
-  color:var(--text-secondary);
-  text-decoration:none;
-  border-left:3px solid transparent;
-  transition: all .12s;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.sidebar a:hover,
-.sidebar a.active {
-  color:var(--accent);
-  background:var(--accent-light);
-  border-left-color:var(--accent);
-}
-.sidebar .nav-divider {
-  height:1px;
-  background:var(--border);
-  margin:8px 16px;
-}
-
-/* ─── MAIN CONTENT ─── */
-.main-content {
-  flex:1;
-  min-width:0;
-  padding: 24px 32px 80px;
-}
-
-/* ─── SECTIONS ─── */
-.section-card {
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:28px 32px;
-  margin-bottom:16px;
-}
-
-/* Main report heading */
-.section-card > h1 {
-  display:none; /* hide the H1 as we have header */
-}
-.section-card > h2:first-of-type,
-.section-card h2 {
-  font-size:20px;font-weight:800;
-  margin:28px 0 16px;
-  padding-bottom:10px;
-  border-bottom:2px solid var(--accent);
-  color:var(--text);
-}
-.section-card h3 {
-  font-size:15px;font-weight:700;
-  margin:20px 0 10px;
-  color:var(--text);
-}
-.section-card h4 {
-  font-size:13.5px;font-weight:700;
-  margin:14px 0 8px;
-  color:var(--text-secondary);
-}
-
-/* tables */
-.section-card table {
-  width:100%;border-collapse:collapse;
-  margin:10px 0 16px;font-size:13.5px;
-}
-.section-card thead th {
-  background:#f1f3f5;font-weight:700;
-  text-align:left;padding:9px 10px;
-  border-bottom:2px solid var(--border);
-  font-size:12.5px;color:var(--text-muted);
-}
-.section-card td {
-  padding:8px 10px;
-  border-bottom:1px solid var(--border);
-  vertical-align:top;
-}
-.section-card tr:last-child td { border-bottom:none; }
-.section-card tbody tr:hover { background:var(--accent-bg); }
-
-/* lists */
-.section-card ul, .section-card ol {
-  padding-left:22px;
-  margin:8px 0;
-}
-.section-card li { margin-bottom:4px; }
-
-/* links */
-.section-card a {
-  color:var(--accent);
-  text-decoration:none;
-  font-weight:600;
-}
-.section-card a:hover { text-decoration:underline; }
-
-/* blockquotes */
-.section-card blockquote {
-  border-left:4px solid var(--accent);
-  background:var(--accent-light);
-  padding:12px 16px;
-  margin:12px 0;
-  font-size:14px;
-  color:var(--text-secondary);
-}
-
-/* code */
-.section-card code {
-  background:#f1f3f5;
-  padding:2px 6px;
-  border-radius:3px;
-  font-size:13px;
-}
-.section-card pre {
-  background:#f8f9fa;
-  padding:16px;
-  border-radius:6px;
-  overflow-x:auto;
-  font-size:13px;
-  margin:10px 0;
-  border:1px solid var(--border);
-}
-
-/* strong emphasis */
-.section-card strong { font-weight:700; }
-
-/* hr */
-.section-card hr {
-  border:none;
-  border-top:1px solid var(--border);
-  margin:24px 0;
-}
-
-/* ─── DETAIL SECTIONS (개별분석) ─── */
-.detail-section {
-  background:var(--detail-bg);
-  border:1px solid var(--detail-border);
-  border-radius:8px;
-  padding:28px 32px;
-  margin-bottom:16px;
-}
-.detail-section h1 {
-  font-size:20px;font-weight:800;
-  margin-bottom:16px;
-  padding-bottom:10px;
-  border-bottom:2px solid #6c7ce0;
-  color:#3b4cca;
-}
-.detail-section h2 {
-  font-size:17px;font-weight:700;
-  margin:22px 0 12px;
-  color:#3b4cca;
-}
-.detail-section h3 {
-  font-size:14.5px;font-weight:700;
-  margin:16px 0 8px;
-  color:var(--text);
-}
-.detail-section h4 {
-  font-size:13px;font-weight:700;
-  margin:12px 0 6px;
-  color:var(--text-secondary);
-}
-.detail-section table {
-  width:100%;border-collapse:collapse;
-  margin:10px 0 14px;font-size:13px;
-}
-.detail-section thead th {
-  background:rgba(59,76,202,.08);font-weight:700;
-  text-align:left;padding:8px 10px;
-  border-bottom:2px solid var(--detail-border);
-  font-size:12px;color:#3b4cca;
-}
-.detail-section td {
-  padding:7px 10px;
-  border-bottom:1px solid rgba(197,212,247,.5);
-  vertical-align:top;
-}
-.detail-section tbody tr:hover { background:rgba(59,76,202,.04); }
-.detail-section ul, .detail-section ol {
-  padding-left:20px;margin:6px 0;
-}
-.detail-section li { margin-bottom:3px; }
-.detail-section a { color:#3b4cca;text-decoration:none;font-weight:600; }
-.detail-section a:hover { text-decoration:underline; }
-.detail-section blockquote {
-  border-left:4px solid #6c7ce0;
-  background:rgba(59,76,202,.06);
-  padding:10px 14px;margin:10px 0;
-  font-size:13.5px;color:var(--text-secondary);
-}
-.detail-section hr {
-  border:none;border-top:1px solid var(--detail-border);margin:20px 0;
-}
-
-/* ─── VERIFY SECTIONS ─── */
-.verify-section {
-  background:#f0faf4;
-  border:1px solid #b2dfce;
-}
-.verify-section h1 { border-bottom-color:#198754;color:#198754; }
-.verify-section h2 { color:#198754; }
-.verify-section thead th {
-  background:rgba(25,135,84,.06);
-  border-bottom-color:#b2dfce;
-  color:#198754;
-}
-.verify-section td { border-bottom-color:rgba(178,223,206,.5); }
-.verify-section tbody tr:hover { background:rgba(25,135,84,.03); }
-
-/* ─── SECTION BADGE ─── */
-.section-badge {
-  display:inline-block;
-  font-size:11px;font-weight:700;
-  padding:3px 10px;border-radius:4px;
-  margin-bottom:12px;
-  letter-spacing:.5px;
-}
-.badge-main { background:var(--accent);color:#fff; }
-.badge-detail { background:#3b4cca;color:#fff; }
-.badge-verify { background:#198754;color:#fff; }
-
-/* ─── RESPONSIVE ─── */
-@media(max-width:900px) {
-  .sidebar { display:none; }
-  .main-content { padding:16px; }
-}
-
-/* ─── PRINT ─── */
-@media print {
-  .sidebar { display:none; }
-  .section-card,.detail-section,.verify-section { break-inside:avoid; page-break-inside:avoid; }
-}
-
-/* ─── BACK TO TOP ─── */
-.back-top {
-  display:inline-block;
-  margin-top:12px;
-  font-size:12px;
-  color:var(--text-muted);
-  text-decoration:none;
-}
-.back-top:hover { color:var(--accent); }
-
+/* FOOTER */
+.report-footer{max-width:1100px;margin:0 auto 30px;padding:18px 28px;text-align:center;font-size:11.5px;color:var(--text-muted);border-top:1px solid var(--border)}
 </style>
 </head>
 <body>
 
 <header class="report-header">
   <div class="header-inner">
-    <span class="header-label">Launch Performance Report &mdash; Full Edition</span>
-    <h1 class="header-title">The Division Resurgence<br>런칭 성과 분석 보고서</h1>
-    <p class="header-subtitle">종합 보고서 + 12개 개별 상세 분석 + 검증 문서 &mdash; 통합본</p>
+    <span class="header-label">Launch Performance Report</span>
+    <h1 class="header-title">The Division Resurgence 런칭 성과 분석 보고서</h1>
+    <p class="header-subtitle">종합 보고서 + 12개 개별 상세 분석 + 검증 문서 통합본</p>
     <div class="header-meta">
       <span><strong>분석 기간</strong> 2026.03.31 ~ 2026.04.07</span>
       <span><strong>작성일</strong> 2026.04.07</span>
       <span><strong>대상</strong> 개발팀 / 기획팀</span>
-      <span><strong>포함</strong> 종합 보고서 + 12개 상세 분석(A~L) + 검증 2건</span>
     </div>
   </div>
 </header>
 
-<div class="layout">
+<!-- MOBILE TOP NAV -->
+<div class="mobile-bar" id="mobileBar">
+  <span class="mob-tab active" data-page="main" onclick="showPage('main')">종합</span>
+  <span class="mob-tab" data-page="detail-A" onclick="showPage('detail-A')">A</span><span class="mob-tab" data-page="detail-B" onclick="showPage('detail-B')">B</span><span class="mob-tab" data-page="detail-C" onclick="showPage('detail-C')">C</span><span class="mob-tab" data-page="detail-D" onclick="showPage('detail-D')">D</span><span class="mob-tab" data-page="detail-E" onclick="showPage('detail-E')">E</span><span class="mob-tab" data-page="detail-F" onclick="showPage('detail-F')">F</span><span class="mob-tab" data-page="detail-G" onclick="showPage('detail-G')">G</span><span class="mob-tab" data-page="detail-H" onclick="showPage('detail-H')">H</span><span class="mob-tab" data-page="detail-I" onclick="showPage('detail-I')">I</span><span class="mob-tab" data-page="detail-J" onclick="showPage('detail-J')">J</span><span class="mob-tab" data-page="detail-K" onclick="showPage('detail-K')">K</span><span class="mob-tab" data-page="detail-L" onclick="showPage('detail-L')">L</span>
+  <span class="mob-tab" data-page="verify-V1" onclick="showPage('verify-V1')">검증</span>
+  <span class="mob-tab" data-page="verify-V2" onclick="showPage('verify-V2')">로그</span>
+</div>
 
-<nav class="sidebar">
-<div class="nav-group"><div class="nav-group-title">종합 보고서</div>
-<a href="#main-report">Executive Summary</a>
-<a href="#main-sec1">1. 게임 개요</a>
-<a href="#main-sec2">2. 개발 히스토리</a>
-<a href="#main-sec3">3. Ubisoft 모바일</a>
-<a href="#main-sec4">4. 다운로드 & 매출</a>
-<a href="#main-sec5">5. 지역별 성과</a>
-<a href="#main-sec6">6. 유저 리뷰</a>
-<a href="#main-sec7">7. 기술/품질</a>
-<a href="#main-sec8">8. 수익화(BM)</a>
-<a href="#main-sec9">9. 경쟁작 비교</a>
-<a href="#main-sec10">10. 마케팅/미디어</a>
-<a href="#main-sec11">11. 프랜차이즈 시너지</a>
-<a href="#main-sec12">12. 라이브 서비스</a>
-<a href="#main-sec13">13. ASO 분석</a>
-<a href="#main-sec14">14. 시사점</a>
-<a href="#main-appendix">부록</a>
-<a href="#main-conclusion">결론</a>
-</div>
+<div class="layout">
+<nav class="sidebar" id="sidebar">
+<div class="nav-item active" data-page="main" onclick="showPage('main')">종합 보고서</div>
 <div class="nav-divider"></div>
-<div class="nav-group"><div class="nav-group-title">개별 상세 분석</div>
-<a href="#detail-A">A. 개발 히스토리</a>
-<a href="#detail-B">B. 다운로드 & 매출</a>
-<a href="#detail-C">C. 유저 리뷰/평점</a>
-<a href="#detail-D">D. 기술/품질</a>
-<a href="#detail-E">E. 수익화 모델(BM)</a>
-<a href="#detail-F">F. 경쟁작 비교</a>
-<a href="#detail-G">G. 마케팅/미디어</a>
-<a href="#detail-H">H. 지역별 성과</a>
-<a href="#detail-I">I. Ubisoft 모바일 전략</a>
-<a href="#detail-J">J. 프랜차이즈 시너지</a>
-<a href="#detail-K">K. 라이브서비스 로드맵</a>
-<a href="#detail-L">L. ASO 분석</a>
-</div>
+<div class="nav-group-label">개별 상세 분석</div>
+<div class="nav-item" data-page="detail-A" onclick="showPage('detail-A')"><span class="nav-code">A</span>개발 히스토리</div>
+<div class="nav-item" data-page="detail-B" onclick="showPage('detail-B')"><span class="nav-code">B</span>다운로드 & 매출</div>
+<div class="nav-item" data-page="detail-C" onclick="showPage('detail-C')"><span class="nav-code">C</span>유저 리뷰/평점</div>
+<div class="nav-item" data-page="detail-D" onclick="showPage('detail-D')"><span class="nav-code">D</span>기술/품질</div>
+<div class="nav-item" data-page="detail-E" onclick="showPage('detail-E')"><span class="nav-code">E</span>수익화 모델(BM)</div>
+<div class="nav-item" data-page="detail-F" onclick="showPage('detail-F')"><span class="nav-code">F</span>경쟁작 비교</div>
+<div class="nav-item" data-page="detail-G" onclick="showPage('detail-G')"><span class="nav-code">G</span>마케팅/미디어</div>
+<div class="nav-item" data-page="detail-H" onclick="showPage('detail-H')"><span class="nav-code">H</span>지역별 성과</div>
+<div class="nav-item" data-page="detail-I" onclick="showPage('detail-I')"><span class="nav-code">I</span>Ubisoft 모바일 전략</div>
+<div class="nav-item" data-page="detail-J" onclick="showPage('detail-J')"><span class="nav-code">J</span>프랜차이즈 시너지</div>
+<div class="nav-item" data-page="detail-K" onclick="showPage('detail-K')"><span class="nav-code">K</span>라이브서비스 로드맵</div>
+<div class="nav-item" data-page="detail-L" onclick="showPage('detail-L')"><span class="nav-code">L</span>ASO 분석</div>
 <div class="nav-divider"></div>
-<div class="nav-group"><div class="nav-group-title">검증</div>
-<a href="#verify-V1">검증 보고서</a>
-<a href="#verify-V2">리서치 로그</a>
-</div>
+<div class="nav-group-label">검증</div>
+<div class="nav-item" data-page="verify-V1" onclick="showPage('verify-V1')">검증 보고서</div>
+<div class="nav-item" data-page="verify-V2" onclick="showPage('verify-V2')">리서치 로그</div>
 
 </nav>
 
 <main class="main-content">
-
-<!-- ═══════════ 종합 보고서 ═══════════ -->
-<section class="section-card">
-  <span class="section-badge badge-main">종합 보고서</span>
-  <h1>The Division Resurgence 런칭 성과 분석 보고서</h1>
+<div class="page" id="page-main" style="display:block;">
+<h1>The Division Resurgence 런칭 성과 분석 보고서</h1>
 <blockquote>
-<p><strong>분석 기간</strong>: 2026.03.31 ~ 2026.04.07 (출시 후 1주)<br />
-<strong>작성일</strong>: 2026.04.07<br />
-<strong>대상</strong>: 개발팀/기획팀<br />
+<p><strong>분석 기간</strong>: 2026.03.31 ~ 2026.04.07 (출시 후 1주)
+<strong>작성일</strong>: 2026.04.07
+<strong>대상</strong>: 개발팀/기획팀
 <strong>분석 범위</strong>: 12개 독립 결과물 종합 분석</p>
 </blockquote>
 <hr />
-<h2 id="main-report">Executive Summary</h2>
+<h2>Executive Summary</h2>
 <p><strong>The Division Resurgence는 글로벌 모바일 게임 시장에서 AAA급 완성도를 갖춘 야심찬 프로젝트로 성공적 출시를 달성했습니다.</strong></p>
 <h3>핵심 성과</h3>
 <ul>
@@ -479,7 +226,7 @@ body {
 </tbody>
 </table>
 <hr />
-<h2 id="main-sec1">1. 게임 개요</h2>
+<h2>1. 게임 개요</h2>
 <p><strong>게임명</strong>: Tom Clancy's The Division Resurgence (톰 클랜시의 디비전 리서전스)</p>
 <table>
 <thead>
@@ -524,9 +271,9 @@ body {
 <li><strong>스토리</strong>: The Division 1과 2 사이 시간대, Green Poison 위기 상황</li>
 </ul>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-A">A. 개발 히스토리 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-A')">A. 개발 히스토리 상세 보기</span></p>
 <hr />
-<h2 id="main-sec2">2. 개발 히스토리 &amp; 타임라인</h2>
+<h2>2. 개발 히스토리 &amp; 타임라인</h2>
 <h3>장기 개발 사이클 (약 3년 4개월)</h3>
 <table>
 <thead>
@@ -581,9 +328,9 @@ body {
 <li><strong>베타 피드백 반영</strong>: 튜토리얼, 진행률 밸런싱, 사회기능 개선</li>
 </ul>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-A">A. 개발 히스토리 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-A')">A. 개발 히스토리 상세 보기</span></p>
 <hr />
-<h2 id="main-sec3">3. Ubisoft 모바일 전략 맥락</h2>
+<h2>3. Ubisoft 모바일 전략 맥락</h2>
 <h3>전략적 배경</h3>
 <ul>
 <li><strong>목표</strong>: Ubisoft의 "모바일 AAA IP 브랜드 전략"의 핵심 프로젝트</li>
@@ -628,20 +375,20 @@ body {
 </tbody>
 </table>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-I">I. Ubisoft 모바일 전략 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-I')">I. Ubisoft 모바일 전략 상세 보기</span></p>
 <hr />
-<h2 id="main-sec4">4. 다운로드 &amp; 매출 성과</h2>
+<h2>4. 다운로드 &amp; 매출 성과</h2>
 <h3>사전등록 성공</h3>
-<p>[FACT | Tier 1] <strong>1,500만 이상 사전등록 달성</strong><br />
-- Ubisoft 공식 마일스톤 기준 달성<br />
-- 글로벌 런칭 주 내 보상(금색 무기 스킨) 전원 지급 완료<br />
+<p>[FACT | Tier 1] <strong>1,500만 이상 사전등록 달성</strong>
+- Ubisoft 공식 마일스톤 기준 달성
+- 글로벌 런칭 주 내 보상(금색 무기 스킨) 전원 지급 완료
 - 초기 유저 베이스 확보 성공</p>
 <h3>매출 데이터 현황</h3>
-<p>[내부 데이터 필요]<br />
-- <strong>현황</strong>: 출시 1주차로 공개 분석 리포트 미발행<br />
-- <strong>필요 조치</strong>: Sensor Tower, data.ai 구독 플랫폼 접근 필요<br />
-- <strong>비교 기준</strong>:<br />
-  - Call of Duty Mobile (1주): 1억 다운로드, $1,700만 매출 (2019년)<br />
+<p>[내부 데이터 필요]
+- <strong>현황</strong>: 출시 1주차로 공개 분석 리포트 미발행
+- <strong>필요 조치</strong>: Sensor Tower, data.ai 구독 플랫폼 접근 필요
+- <strong>비교 기준</strong>:
+  - Call of Duty Mobile (1주): 1억 다운로드, $1,700만 매출 (2019년)
   - PUBG Mobile (1주): 약 2,800만 다운로드 (2018년)</p>
 <h3>경쟁작 대비 초기 포지셔닝</h3>
 <ul>
@@ -649,39 +396,39 @@ body {
 <li><strong>잠재력</strong>: AAA 퀄리티로 신규 진입층 확보 가능</li>
 </ul>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-B">B. 다운로드 & 매출 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-B')">B. 다운로드 & 매출 상세 보기</span></p>
 <hr />
-<h2 id="main-sec5">5. 지역별 성과 분석</h2>
+<h2>5. 지역별 성과 분석</h2>
 <h3>출시 전략</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>Asia-Pacific 우선</strong>: 2026.03.31 07:00 UTC<br />
-- <strong>북미/유럽</strong>: 2026.03.31 11:00 UTC (4시간 지연)<br />
+<p>[FACT | Tier 1]
+- <strong>Asia-Pacific 우선</strong>: 2026.03.31 07:00 UTC
+- <strong>북미/유럽</strong>: 2026.03.31 11:00 UTC (4시간 지연)
 - <strong>의도</strong>: 아시아 지역 서버 테스트 후 안정성 검증</p>
 <h3>초기 기술 이슈</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>아시아 서버</strong>: 출시 초기 로그인 오류 (유지보수 실시)<br />
-- <strong>영향</strong>: 북미/유럽 서버 롤아웃 수 시간 지연<br />
+<p>[FACT | Tier 1]
+- <strong>아시아 서버</strong>: 출시 초기 로그인 오류 (유지보수 실시)
+- <strong>영향</strong>: 북미/유럽 서버 롤아웃 수 시간 지연
 - <strong>대응</strong>: 아시아 서버 안정화 후 다른 지역 순차 출시</p>
 <h3>강한 지역화 지원</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>한국</strong>: 공식 한국 지원 페이지, 한국어 완전 지원, 클로즈드 베타 운영<br />
-- <strong>일본</strong>: 일본어 지원 확인<br />
+<p>[FACT | Tier 1]
+- <strong>한국</strong>: 공식 한국 지원 페이지, 한국어 완전 지원, 클로즈드 베타 운영
+- <strong>일본</strong>: 일본어 지원 확인
 - <strong>이용 제약</strong>: 중국, 러시아, 베트남 등 7개국 서비스 제외</p>
 <h3>격리된 멀티 서버 전략</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>지역별 완전 독립</strong>: NA/EU/Asia 서버 격리<br />
-- <strong>크로스 지역 협력 불가</strong>: 캐릭터 및 구매 캐릭터 바운드로 지역 간 플레이 불가<br />
+<p>[FACT | Tier 1]
+- <strong>지역별 완전 독립</strong>: NA/EU/Asia 서버 격리
+- <strong>크로스 지역 협력 불가</strong>: 캐릭터 및 구매 캐릭터 바운드로 지역 간 플레이 불가
 - <strong>독립 수익화</strong>: 각 서버에서 독립적 캐시 축적</p>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-H">H. 지역별 성과 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-H')">H. 지역별 성과 상세 보기</span></p>
 <hr />
-<h2 id="main-sec6">6. 유저 리뷰 &amp; 평점 분석</h2>
+<h2>6. 유저 리뷰 &amp; 평점 분석</h2>
 <h3>종합 평점 현황</h3>
-<p>[내부 데이터 필요]<br />
-| 플랫폼 | 평점 | 상태 |<br />
-|--------|------|------|<br />
-| iOS App Store | 미확인 | 직접 스크래핑 필요 |<br />
-| Google Play | 미확인 | 직접 스크래핑 필요 |<br />
+<p>[내부 데이터 필요]
+| 플랫폼 | 평점 | 상태 |
+|--------|------|------|
+| iOS App Store | 미확인 | 직접 스크래핑 필요 |
+| Google Play | 미확인 | 직접 스크래핑 필요 |
 | TapTap (한국) | 8.4/10 | 수집 완료 |</p>
 <h3>긍정적 신호</h3>
 <ol>
@@ -724,23 +471,23 @@ body {
 <li><strong>한국 시장</strong>: 초기 반응 긍정적이나 과금 정책 모니터링 필요</li>
 </ul>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-C">C. 유저 리뷰/평점 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-C')">C. 유저 리뷰/평점 상세 보기</span></p>
 <hr />
-<h2 id="main-sec7">7. 기술/품질 평가</h2>
+<h2>7. 기술/품질 평가</h2>
 <h3>서버 안정성</h3>
 <h4>출시 초기 이슈 (2026.03.31)</h4>
-<p>[FACT | Tier 1]<br />
-- <strong>아시아 서버</strong>: 로그인 오류로 유지보수 실시<br />
-- <strong>유럽/미국</strong>: 예비 유지보수로 출시 수시간 지연<br />
+<p>[FACT | Tier 1]
+- <strong>아시아 서버</strong>: 로그인 오류로 유지보수 실시
+- <strong>유럽/미국</strong>: 예비 유지보수로 출시 수시간 지연
 - <strong>원인</strong>: 글로벌 동시 출시로 인한 예상치 못한 높은 동시 접속</p>
 <h4>4월 1일 서버 장애</h4>
-<p>[FACT | Tier 1]<br />
-- <strong>보고 현황</strong>: 최근 24시간 55건 보고<br />
-- <strong>장애 유형</strong>: 서버 접속 오류(71%), 로그인 실패(18%), 연결 끊김(7%)<br />
+<p>[FACT | Tier 1]
+- <strong>보고 현황</strong>: 최근 24시간 55건 보고
+- <strong>장애 유형</strong>: 서버 접속 오류(71%), 로그인 실패(18%), 연결 끊김(7%)
 - <strong>등급</strong>: Major Outage</p>
 <h4>장기적 안정화</h4>
-<p>[FACT | Tier 2]<br />
-- <strong>4월 초 기준</strong>: 대부분 로그인 문제 해결 완료<br />
+<p>[FACT | Tier 2]
+- <strong>4월 초 기준</strong>: 대부분 로그인 문제 해결 완료
 - <strong>아시아 서버</strong>: 지속적 래그 및 로그인 오류 개선 중</p>
 <h3>크래시/버그 이슈</h3>
 <h4>커뮤니티 보고 버그 (출시 후 1주 내)</h4>
@@ -782,13 +529,13 @@ body {
 </table>
 <h3>디바이스 호환성</h3>
 <h4>공식 최소 사양</h4>
-<p><strong>iOS</strong><br />
-- iOS 14.0 이상<br />
-- A12 Bionic 이상<br />
+<p><strong>iOS</strong>
+- iOS 14.0 이상
+- A12 Bionic 이상
 - 4GB RAM, 15~20GB 여유 저장공간</p>
-<p><strong>Android</strong><br />
-- Android 6.0 이상 (공식), Android 10 이상 권장 (실질적)<br />
-- Snapdragon 720G / 855 이상<br />
+<p><strong>Android</strong>
+- Android 6.0 이상 (공식), Android 10 이상 권장 (실질적)
+- Snapdragon 720G / 855 이상
 - 4GB RAM 필수, 6GB 권장</p>
 <h4>호환성 이슈</h4>
 <ul>
@@ -798,16 +545,16 @@ body {
 </ul>
 <h3>최적화 평가</h3>
 <h4>FPS 안정성</h4>
-<p>[내부 데이터 필요]<br />
-| 기기군 | FPS 설정 | 실제 성능 |<br />
-|--------|---------|---------|<br />
-| <strong>플래그십</strong> | 60 FPS | 안정적 (고강도 전투 미세 드롭) |<br />
-| <strong>미드레인지</strong> | 30~60 FPS | 비교적 안정 (세팅 최적화 필요) |<br />
+<p>[내부 데이터 필요]
+| 기기군 | FPS 설정 | 실제 성능 |
+|--------|---------|---------|
+| <strong>플래그십</strong> | 60 FPS | 안정적 (고강도 전투 미세 드롭) |
+| <strong>미드레인지</strong> | 30~60 FPS | 비교적 안정 (세팅 최적화 필요) |
 | <strong>저사양</strong> | 30 FPS | 불안정 (고강도 전투 크래시 위험) |</p>
 <h4>배터리 및 발열</h4>
-<p>[FACT | Tier 2]<br />
-- <strong>배터리 소모</strong>: 높음 (장시간 세션에서 고속 방전)<br />
-- <strong>발열</strong>: 중등~높음 (A15 이상에서도 장시간 고부하 시 과열)<br />
+<p>[FACT | Tier 2]
+- <strong>배터리 소모</strong>: 높음 (장시간 세션에서 고속 방전)
+- <strong>발열</strong>: 중등~높음 (A15 이상에서도 장시간 고부하 시 과열)
 - <strong>권장 플레이 시간</strong>: 1~2시간 (충전 휴식)</p>
 <h3>패치/핫픽스 기록</h3>
 <h4>출시 후 공식 배포 (2026.03.31 ~ 2026.04.07)</h4>
@@ -844,9 +591,9 @@ body {
 <li><strong>모바일 최적화</strong>: 중 (고사양 기기에서는 양호, 저사양 기기 고려 부족)</li>
 </ul>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-D">D. 기술/품질 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-D')">D. 기술/품질 상세 보기</span></p>
 <hr />
-<h2 id="main-sec8">8. 수익화 모델(BM) 분석</h2>
+<h2>8. 수익화 모델(BM) 분석</h2>
 <h3>BM 구조 전체 맵</h3>
 <p>[FACT | Tier 1]</p>
 <h4>A. 기본 게임 접근</h4>
@@ -954,14 +701,14 @@ body {
 </tbody>
 </table>
 <h3>수익화 철학의 신뢰도</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>공식 입장</strong>: "P2W 없음, 코스메틱만 판매"<br />
-- <strong>실제 구현</strong>: 대체로 충실하나, 배경 뒤 복잡한 구조와 루트박스 시스템으로 투명성 우려<br />
+<p>[FACT | Tier 1]
+- <strong>공식 입장</strong>: "P2W 없음, 코스메틱만 판매"
+- <strong>실제 구현</strong>: 대체로 충실하나, 배경 뒤 복잡한 구조와 루트박스 시스템으로 투명성 우려
 - <strong>커뮤니티 평가</strong>: 출시 후 1주일 기준 "신뢰할 만함" 우세, 다만 "장기 방향 불확실"</p>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-B">B. 다운로드 & 매출 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-B')">B. 다운로드 & 매출 상세 보기</span></p>
 <hr />
-<h2 id="main-sec9">9. 경쟁작 비교 분석</h2>
+<h2>9. 경쟁작 비교 분석</h2>
 <h3>주요 경쟁작 (6개)</h3>
 <table>
 <thead>
@@ -1069,22 +816,22 @@ body {
 </tbody>
 </table>
 <h3>출시 초기 성과 비교 (공개 데이터 기준)</h3>
-<p>[내부 데이터 필요]<br />
-| 게임 | 기간 | 다운로드 | 매출 | 시장 |<br />
-|------|------|---------|------|------|<br />
-| PUBG Mobile | 1주 | 100M+ | $25M | 글로벌 |<br />
-| Warzone Mobile | 2주 | 20.7M | $2.3M | 글로벌 |<br />
-| Valorant Mobile | 1일 | 170K | $1M | 중국 iOS |<br />
+<p>[내부 데이터 필요]
+| 게임 | 기간 | 다운로드 | 매출 | 시장 |
+|------|------|---------|------|------|
+| PUBG Mobile | 1주 | 100M+ | $25M | 글로벌 |
+| Warzone Mobile | 2주 | 20.7M | $2.3M | 글로벌 |
+| Valorant Mobile | 1일 | 170K | $1M | 중국 iOS |
 | Division Resurgence | 1주 | 미확인 | 미확인 | 글로벌 |</p>
 <h3>경쟁 구도 분석</h3>
-<p>[ESTIMATE]<br />
-- <strong>강점</strong>: 풀 오픈월드, 4인 협력 플레이, RPG 깊이<br />
-- <strong>경쟁</strong>: 배틀로얄(PUBG, Free Fire), 전술 FPS(Valorant, Delta Force), 추출 슈터(Arena Breakout)<br />
+<p>[ESTIMATE]
+- <strong>강점</strong>: 풀 오픈월드, 4인 협력 플레이, RPG 깊이
+- <strong>경쟁</strong>: 배틀로얄(PUBG, Free Fire), 전술 FPS(Valorant, Delta Force), 추출 슈터(Arena Breakout)
 - <strong>차별화</strong>: 루터-RPG 장비 시스템 (콘솔 기반), 다크존 PvPvE 혼합</p>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-F">F. 경쟁작 비교 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-F')">F. 경쟁작 비교 상세 보기</span></p>
 <hr />
-<h2 id="main-sec10">10. 마케팅 &amp; 미디어 반응</h2>
+<h2>10. 마케팅 &amp; 미디어 반응</h2>
 <h3>매체 리뷰 점수 및 평가</h3>
 <p>[FACT | Tier 2]</p>
 <table>
@@ -1201,40 +948,40 @@ body {
 </tbody>
 </table>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-G">G. 마케팅/미디어 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-G')">G. 마케팅/미디어 상세 보기</span></p>
 <hr />
-<h2 id="main-sec11">11. 프랜차이즈 시너지</h2>
+<h2>11. 프랜차이즈 시너지</h2>
 <h3>IP 시너지 효과: 모바일 출시가 프랜차이즈에 미치는 영향</h3>
 <h4>A) The Division 2 플레이어 증가</h4>
-<p>[FACT | Tier 1]<br />
-- <strong>현상</strong>: Division 2 Steam 동시접속 27,482명 (역대 최고)<br />
-- <strong>배경</strong>: 10주년 Anniversary Season + Resurgence 모바일 출시 예고<br />
+<p>[FACT | Tier 1]
+- <strong>현상</strong>: Division 2 Steam 동시접속 27,482명 (역대 최고)
+- <strong>배경</strong>: 10주년 Anniversary Season + Resurgence 모바일 출시 예고
 - <strong>시너지</strong>: 모바일 출시 → 프랜차이즈 미디어 노출 → 기존 콘솔 플레이어 복귀</p>
 <h4>B) 크로스-게임 보상 시스템</h4>
-<p>[FACT | Tier 1]<br />
-- <strong>Ubisoft Connect 연동</strong>: 같은 계정 로그인 시 양쪽 게임 보상<br />
-- <strong>Veterans Program</strong>: 장기 프랜차이즈 팬에게 Division 2 + Resurgence 전용 보상<br />
+<p>[FACT | Tier 1]
+- <strong>Ubisoft Connect 연동</strong>: 같은 계정 로그인 시 양쪽 게임 보상
+- <strong>Veterans Program</strong>: 장기 프랜차이즈 팬에게 Division 2 + Resurgence 전용 보상
 - <strong>Anniversary Season 협력</strong>: Rainbow Six, Splinter Cell, Ghost Recon 협력 아이템 포함</p>
 <h4>C) 스토리 연결성</h4>
-<p>[FACT | Tier 1]<br />
-- <strong>설정</strong>: Division Resurgence는 Division 1과 2 사이 시간대<br />
+<p>[FACT | Tier 1]
+- <strong>설정</strong>: Division Resurgence는 Division 1과 2 사이 시간대
 - <strong>의의</strong>: 프랜차이즈 타임라인 확장, 스토리 깊이 증가</p>
 <h4>D) 플랫폼 다양화</h4>
-<p>[ESTIMATE]<br />
-- <strong>타겟</strong>: 콘솔/PC 미접근층 (모바일 전용 게이머)<br />
+<p>[ESTIMATE]
+- <strong>타겟</strong>: 콘솔/PC 미접근층 (모바일 전용 게이머)
 - <strong>기대 효과</strong>: 제한된 디바이스 → 프랜차이즈 전체 플레이어 풀 확대</p>
 <h3>카니발라이제이션 평가</h3>
-<p>[OPINION]<br />
-- <strong>강도</strong>: 낮음~중간 (라이트 vs 코어 유저 세그먼트 명확)<br />
-- <strong>근거</strong>: Division 2의 7년 운영 후 오히려 성장 (프랜차이즈 신뢰도 높음)<br />
+<p>[OPINION]
+- <strong>강도</strong>: 낮음~중간 (라이트 vs 코어 유저 세그먼트 명확)
+- <strong>근거</strong>: Division 2의 7년 운영 후 오히려 성장 (프랜차이즈 신뢰도 높음)
 - <strong>예상 패턴</strong>: 라이트 유저는 모바일 수혜, 코어 유저는 콘솔/PC 우선</p>
 <h3>Tom Clancy 브랜드 통합 전략</h3>
-<p>[FACT | Tier 1]<br />
-| 게임 | 플랫폼 | 포지셔닝 |<br />
-|-----|--------|---------|<br />
-| Rainbow Six Mobile | iOS/Android | 전술성, 팀플레이 중심 |<br />
-| Division Resurgence | iOS/Android | 액션-RPG, 루트-슈팅 |<br />
-| Ghost Recon Mobile | 개발 중 | 오픈월드, 스텔스 |<br />
+<p>[FACT | Tier 1]
+| 게임 | 플랫폼 | 포지셔닝 |
+|-----|--------|---------|
+| Rainbow Six Mobile | iOS/Android | 전술성, 팀플레이 중심 |
+| Division Resurgence | iOS/Android | 액션-RPG, 루트-슈팅 |
+| Ghost Recon Mobile | 개발 중 | 오픈월드, 스텔스 |
 | Elite Squad | iOS/Android | 모든 IP 크로스오버 |</p>
 <h3>시너지 강도 평가</h3>
 <table>
@@ -1274,9 +1021,9 @@ body {
 </tbody>
 </table>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-J">J. 프랜차이즈 시너지 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-J')">J. 프랜차이즈 시너지 상세 보기</span></p>
 <hr />
-<h2 id="main-sec12">12. 라이브 서비스 &amp; 로드맵</h2>
+<h2>12. 라이브 서비스 &amp; 로드맵</h2>
 <h3>공식 로드맵 (2026년)</h3>
 <p>[FACT | Tier 1]</p>
 <table>
@@ -1357,40 +1104,40 @@ body {
 <li><strong>특징</strong>: Ubisoft 모바일 게임 경험을 갖춘 전문가 팀</li>
 </ul>
 <h4>커뮤니케이션 채널</h4>
-<p>[FACT | Tier 2]<br />
-- <strong>Discord</strong>: 17,576명 멤버 (2026.04.07 기준)<br />
-- <strong>X (Twitter)</strong>: @TheDivMobile<br />
-- <strong>Ubisoft 포럼</strong>: 패치 노트 및 상세 정보<br />
+<p>[FACT | Tier 2]
+- <strong>Discord</strong>: 17,576명 멤버 (2026.04.07 기준)
+- <strong>X (Twitter)</strong>: @TheDivMobile
+- <strong>Ubisoft 포럼</strong>: 패치 노트 및 상세 정보
 - <strong>인게임</strong>: 헤드폰 아이콘으로 Ubisoft Mobile Support 연결</p>
 <h3>장기 운영 전략</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>벤치마크</strong>: The Division 2의 7년 장기 운영 경험<br />
-- <strong>철학</strong>: "정확히 어디로 가고 있는지, 정확히 무엇을 하고 싶은지 알고 있다"<br />
+<p>[FACT | Tier 1]
+- <strong>벤치마크</strong>: The Division 2의 7년 장기 운영 경험
+- <strong>철학</strong>: "정확히 어디로 가고 있는지, 정확히 무엇을 하고 싶은지 알고 있다"
 - <strong>로드맵</strong>: 이미 계획되고 확보된 상태</p>
 <h3>수익화 및 플레이어 존중 철학</h3>
-<p>[FACT | Tier 1]<br />
-- <strong>기본 가정</strong>: 게임 완전 무료, 아무것도 구매할 필요 없음<br />
-- <strong>수익 출처</strong>: 코스메틱 및 배틀패스 (게임플레이 영향 없음)<br />
-- <strong>Pay-to-Win 금지</strong>: 강력한 장비는 게임플레이를 통해서만 획득<br />
+<p>[FACT | Tier 1]
+- <strong>기본 가정</strong>: 게임 완전 무료, 아무것도 구매할 필요 없음
+- <strong>수익 출처</strong>: 코스메틱 및 배틀패스 (게임플레이 영향 없음)
+- <strong>Pay-to-Win 금지</strong>: 강력한 장비는 게임플레이를 통해서만 획득
 - <strong>핵심 철학</strong>: "기존 10년 신뢰를 절대 위반하지 않겠다"</p>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-K">K. 라이브서비스 로드맵 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-K')">K. 라이브서비스 로드맵 상세 보기</span></p>
 <hr />
-<h2 id="main-sec13">13. ASO 분석</h2>
+<h2>13. ASO 분석</h2>
 <p>[내부 데이터 필요]</p>
 <p>현재 출시 직후(1주)로 공개 ASO 데이터 제한적입니다.</p>
-<p><strong>수집 필요 항목</strong>:<br />
-- 앱스토어 검색어 순위 추이<br />
-- 메타데이터 최적화 정도 평가<br />
-- 다운로드 전환율 (impressions → downloads)<br />
+<p><strong>수집 필요 항목</strong>:
+- 앱스토어 검색어 순위 추이
+- 메타데이터 최적화 정도 평가
+- 다운로드 전환율 (impressions → downloads)
 - 지역별 검색 키워드 분석</p>
-<p><strong>추적 대기</strong>:<br />
+<p><strong>추적 대기</strong>:
 - 3주차 이후 ASO 패턴 안정화 후 재분석 권장</p>
 <h3>상세 분석</h3>
-<p>→ 상세: <a href="#detail-A">A. 개발 히스토리 상세 분석 ↓</a></p>
+<p>→ 상세: <span class="page-link" onclick="showPage('detail-A')">A. 개발 히스토리 상세 보기</span></p>
 <hr />
-<h2 id="main-sec14">14. 시사점 &amp; 향후 모바일 슈터 제작 방향성</h2>
-<p>이 장은 기획팀의 도메인 경험과 내부 데이터를 바탕으로 작성되어야 합니다.<br />
+<h2>14. 시사점 &amp; 향후 모바일 슈터 제작 방향성</h2>
+<p>이 장은 기획팀의 도메인 경험과 내부 데이터를 바탕으로 작성되어야 합니다.
 아래는 1~13장 데이터에서 도출된 핵심 재료입니다.</p>
 <h3>14-1. 데이터 기반 핵심 재료</h3>
 <h4>영역별 주요 발견</h4>
@@ -1533,7 +1280,7 @@ body {
 <li>배터리/발열 최적화 우선순위 (생명주기 관점에서 필수)</li>
 </ol>
 <hr />
-<h2 id="main-appendix">부록</h2>
+<h2>부록</h2>
 <h3>A. 데이터 신뢰도 범례</h3>
 <table>
 <thead>
@@ -1587,20 +1334,20 @@ body {
 <li><strong>프리미엄 크레딧 정확 가격표</strong> (지역별 심화 분석)</li>
 </ol>
 <h3>C. 검증 프로세스 요약</h3>
-<p><strong>수집 방법론</strong><br />
-- <strong>Tier 1 (공식)</strong>: Ubisoft 공식 채널, 앱스토어 메타데이터, 공식 보도자료<br />
-- <strong>Tier 2 (신뢰 매체)</strong>: 게임 전문 매체 (Pocket Tactics, Gamereactor 등), 산업 분석사<br />
+<p><strong>수집 방법론</strong>
+- <strong>Tier 1 (공식)</strong>: Ubisoft 공식 채널, 앱스토어 메타데이터, 공식 보도자료
+- <strong>Tier 2 (신뢰 매체)</strong>: 게임 전문 매체 (Pocket Tactics, Gamereactor 등), 산업 분석사
 - <strong>Tier 3 (커뮤니티)</strong>: 사용자 리뷰, 포럼, Reddit, 위키</p>
-<p><strong>교차검증 기준</strong><br />
-- ✅ 검증됨: 2개 이상 독립 소스 일치<br />
-- ⚠️ 단일소스: 1개 소스만 확인, 추가 검증 필요<br />
+<p><strong>교차검증 기준</strong>
+- ✅ 검증됨: 2개 이상 독립 소스 일치
+- ⚠️ 단일소스: 1개 소스만 확인, 추가 검증 필요
 - ❌ 미확인: 공개 데이터 부재, 내부/구독 정보 필요</p>
-<p><strong>데이터 신선도</strong><br />
-- 분석 기준일: <strong>2026.04.07</strong><br />
-- 수집 범위: <strong>2026.03.31 ~ 2026.04.07</strong> (출시 후 1주)<br />
+<p><strong>데이터 신선도</strong>
+- 분석 기준일: <strong>2026.04.07</strong>
+- 수집 범위: <strong>2026.03.31 ~ 2026.04.07</strong> (출시 후 1주)
 - 업데이트 주기: 추후 2주차, 1개월 시점 마일스톤 분석 예정</p>
 <hr />
-<h2 id="main-conclusion">결론</h2>
+<h2>결론</h2>
 <p><strong>The Division Resurgence는 모바일 게임 시장에서 AAA급 기준을 제시한 야심찬 프로젝트입니다.</strong></p>
 <h3>성공 지표</h3>
 <ul>
@@ -1626,18 +1373,18 @@ body {
 <hr />
 <p><strong>최종 평가</strong>: Division Resurgence는 모바일 슈터 시장에서 새로운 기준(baseline)을 제시했으며, 초기 기술 문제 해결과 지속적인 콘텐츠 업데이트를 통해 장기 운영 성공 가능성이 높습니다. 다만 배터리/발열, 저사양 기기 최적화, 한국 시장 진입 강화 등 개선 영역에 대한 집중이 필요합니다.</p>
 <hr />
-<p><strong>문서 작성일</strong>: 2026.04.07<br />
-<strong>분석 기간</strong>: 2026.03.31 ~ 2026.04.07 (출시 후 1주)<br />
-<strong>분석자</strong>: 런칭 성과 분석 에이전트<br />
-<strong>검증 완료</strong>: 12개 독립 결과물 종합 분석 완료<br />
+<p><strong>문서 작성일</strong>: 2026.04.07
+<strong>분석 기간</strong>: 2026.03.31 ~ 2026.04.07 (출시 후 1주)
+<strong>분석자</strong>: 런칭 성과 분석 에이전트
+<strong>검증 완료</strong>: 12개 독립 결과물 종합 분석 완료
 <strong>신뢰도</strong>: 공식 발표 기반 65% + 신뢰 매체 30% + 내부 데이터 필요 5%</p>
-</section>
-
-<!-- ═══════════ 개별 상세 분석 ═══════════ -->
-
-    <section class="detail-section" id="detail-A">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>A. 개발 히스토리 분석</h1>
+</div>
+<div class="page" id="page-detail-A" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>A. 개발 히스토리 분석</h1>
 <h2>개요</h2>
 <ul>
 <li>The Division Resurgence의 개발 배경, 타임라인, 전략적 의도를 정리한 문서</li>
@@ -1674,7 +1421,7 @@ body {
 <li>게임 엔진: Unreal Engine 4</li>
 <li>플랫폼: iOS, Android</li>
 </ul>
-<p><strong>출처등급</strong>: Tier 1 (공식 Ubisoft 발표)<br />
+<p><strong>출처등급</strong>: Tier 1 (공식 Ubisoft 발표)
 <strong>교차검증</strong>: ✅ 검증됨 (다중 소스 일치)</p>
 <hr />
 <h3>2. Why (전략적 배경)</h3>
@@ -1702,7 +1449,7 @@ body {
 <li>수익화: 화장품 기반 (게임플레이 비금전화)</li>
 <li>모바일 AAA 시장의 성장성 활용</li>
 </ul>
-<p><strong>출처등급</strong>: Tier 1, Tier 2 (공식 발표 + 신뢰 매체)<br />
+<p><strong>출처등급</strong>: Tier 1, Tier 2 (공식 발표 + 신뢰 매체)
 <strong>교차검증</strong>: ✅ 검증됨</p>
 <hr />
 <h3>3. When (개발 타임라인)</h3>
@@ -1805,7 +1552,7 @@ body {
 <li>아시아-태평양: 2026.03.31 07:00 UTC</li>
 <li>그 외 지역: 2026.03.31 11:00 UTC</li>
 </ul>
-<p><strong>출처등급</strong>: Tier 1 (공식), Tier 2 (신뢰 매체)<br />
+<p><strong>출처등급</strong>: Tier 1 (공식), Tier 2 (신뢰 매체)
 <strong>교차검증</strong>: ✅ 검증됨 (일관된 타임라인)</p>
 <hr />
 <h3>4. What (게임플레이 차별화)</h3>
@@ -1881,7 +1628,7 @@ body {
 <li>월드 스케일을 원본 60-70%로 축소</li>
 <li>여전히 모바일에서는 "매우 큰" 규모</li>
 </ul>
-<p><strong>출처등급</strong>: Tier 1 (공식), Tier 2 (게임 리뷰 및 인터뷰)<br />
+<p><strong>출처등급</strong>: Tier 1 (공식), Tier 2 (게임 리뷰 및 인터뷰)
 <strong>교차검증</strong>: ✅ 검증됨 (일관된 게임플레이 설명)</p>
 <hr />
 <h3>5. Market Context (시장 맥락)</h3>
@@ -1911,7 +1658,7 @@ body {
 <li><strong>수익원</strong>: 화장품 판매</li>
 <li><strong>특징</strong>: "게임플레이 비금전화" → 경전환 게이머에게 어필</li>
 </ul>
-<p><strong>출처등급</strong>: Tier 2 (게임 매체 분석)<br />
+<p><strong>출처등급</strong>: Tier 2 (게임 매체 분석)
 <strong>교차검증</strong>: ⚠️ 단일소스 (구체적 시장 통계는 제한적)</p>
 <hr />
 <h3>6. 개발 과정 이슈</h3>
@@ -2011,7 +1758,7 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>출처등급</strong>: Tier 1 (공식 발표), Tier 2 (베타 분석)<br />
+<p><strong>출처등급</strong>: Tier 1 (공식 발표), Tier 2 (베타 분석)
 <strong>교차검증</strong>: ✅ 검증됨 (일관된 이슈 추적)</p>
 <hr />
 <h2>데이터 출처 목록</h2>
@@ -2243,15 +1990,19 @@ body {
 <li>공식 발표와 직접 상충하는 정보</li>
 </ul>
 <hr />
-<p><strong>문서 작성일</strong>: 2026년 4월 7일<br />
-<strong>최종 수정</strong>: 2026년 4월 7일<br />
+<p><strong>문서 작성일</strong>: 2026년 4월 7일
+<strong>최종 수정</strong>: 2026년 4월 7일
 <strong>데이터 신선도</strong>: 2026년 3월 31일 출시 이후 초기 수집 단계</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-B">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>B. 다운로드/매출 성과 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-B" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>B. 다운로드/매출 성과 분석</h1>
 <h2>개요</h2>
 <ul>
 <li>게임명: Tom Clancy's The Division Resurgence</li>
@@ -2304,9 +2055,9 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>데이터 미확인 사유:</strong><br />
-- 출시 1주차라 제3자 분석 기관의 공개 리포트 미공개<br />
-- App Store / Google Play 실시간 순위는 공개 API 없음<br />
+<p><strong>데이터 미확인 사유:</strong>
+- 출시 1주차라 제3자 분석 기관의 공개 리포트 미공개
+- App Store / Google Play 실시간 순위는 공개 API 없음
 - Sensor Tower, data.ai 등 유료 플랫폼 접근 필요</p>
 <hr />
 <h3>2. 다운로드 수</h3>
@@ -2343,14 +2094,14 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>확인된 정보:</strong><br />
-- 출시 1주차 다운로드 통계는 현재 공식 발표되지 않음<br />
-- 2026년 3월 31일 글로벌 동시 출시<br />
+<p><strong>확인된 정보:</strong>
+- 출시 1주차 다운로드 통계는 현재 공식 발표되지 않음
+- 2026년 3월 31일 글로벌 동시 출시
 - 사전등록을 통한 Day 1 활성 유저 존재</p>
-<p><strong>경쟁작 비교 참고:</strong><br />
-- Call of Duty Mobile: 첫 주 1억 다운로드 (2019년 10월)<br />
-- PUBG Mobile: 첫 주 약 2,800만 다운로드 (2018년 3월)<br />
-- Fortnite Mobile: 첫 주 약 2,250만 다운로드 (2018년 8월)<br />
+<p><strong>경쟁작 비교 참고:</strong>
+- Call of Duty Mobile: 첫 주 1억 다운로드 (2019년 10월)
+- PUBG Mobile: 첫 주 약 2,800만 다운로드 (2018년 3월)
+- Fortnite Mobile: 첫 주 약 2,250만 다운로드 (2018년 8월)
   - 출처: https://sensortower.com/blog/call-of-duty-mobile-first-week</p>
 <hr />
 <h3>3. 매출 추정치</h3>
@@ -2384,12 +2135,12 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>수집 현황:</strong><br />
-- Ubisoft 공식 재무보고서: Q4 FY26 (2026.03~06) 결과 대기<br />
-- Sensor Tower, data.ai: 유료 플랫폼 접근 필요<br />
+<p><strong>수집 현황:</strong>
+- Ubisoft 공식 재무보고서: Q4 FY26 (2026.03~06) 결과 대기
+- Sensor Tower, data.ai: 유료 플랫폼 접근 필요
 - 출시 초기 단계로 인해 공개 리포트 미발행</p>
-<p><strong>경쟁작 비교 참고 (첫 주):</strong><br />
-- Call of Duty Mobile: 첫 주 약 $1,700만 매출 (2019년 10월)<br />
+<p><strong>경쟁작 비교 참고 (첫 주):</strong>
+- Call of Duty Mobile: 첫 주 약 $1,700만 매출 (2019년 10월)
   - 출처: https://sensortower.com/blog/call-of-duty-mobile-first-week</p>
 <hr />
 <h3>4. 사전등록 수</h3>
@@ -2431,9 +2182,9 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>데이터 분석:</strong><br />
-- Ubisoft는 공식적으로 최종 사전등록 수치를 미공개<br />
-- 사전등록 마일스톤: 1,500만 이상으로 추정 (보상 기준)<br />
+<p><strong>데이터 분석:</strong>
+- Ubisoft는 공식적으로 최종 사전등록 수치를 미공개
+- 사전등록 마일스톤: 1,500만 이상으로 추정 (보상 기준)
 - 금 스킨 총기 세트 무료 지급 조건 충족 (글로벌 팬층 확인)</p>
 <hr />
 <h3>5. 인앱 결제 구조</h3>
@@ -2948,16 +2699,20 @@ body {
 <li><strong>3개월 단위</strong> → Ubisoft 공식 재무보고서 (Q4 FY26)</li>
 </ol>
 <hr />
-<p><strong>문서 작성일</strong>: 2026년 4월 7일<br />
-<strong>데이터 수집 시점</strong>: 2026년 4월 1~7일<br />
-<strong>담당자</strong>: 데이터 수집 에이전트<br />
+<p><strong>문서 작성일</strong>: 2026년 4월 7일
+<strong>데이터 수집 시점</strong>: 2026년 4월 1~7일
+<strong>담당자</strong>: 데이터 수집 에이전트
 <strong>분류</strong>: 영역 B - 다운로드/매출 성과 분석</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-C">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>C. 유저 리뷰/평점 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-C" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>C. 유저 리뷰/평점 분석</h1>
 <h2>개요</h2>
 <p>더 디비전 리서전스는 2026년 3월 31일 iOS/Android 플랫폼에서 글로벌 동시 출시된 유비소프트의 AAA급 모바일 3인칭 RPG 슈터입니다. 출시 일주일 후(2026년 4월 7일 기준)의 유저 평가는 전반적으로 긍정적이나, 기술적 문제(버그, 최적화)와 과금 모델에 대한 우려가 공존하는 양극화된 반응을 보이고 있습니다.</p>
 <hr />
@@ -3208,14 +2963,14 @@ body {
 </tbody>
 </table>
 <h4>루리웹 커뮤니티 주요 의견</h4>
-<p><strong>긍정 피드백:</strong><br />
-- "모바일로 구현된 디비전의 특유한 시스템을 터치로 잘 풀어냈다"<br />
-- "고심을 많이한 게 느껴진다" (디자인 정성도)<br />
-- "뉴욕 배경은 10여년 지난 지금도 매력적이며 대체불가능하다"<br />
+<p><strong>긍정 피드백:</strong>
+- "모바일로 구현된 디비전의 특유한 시스템을 터치로 잘 풀어냈다"
+- "고심을 많이한 게 느껴진다" (디자인 정성도)
+- "뉴욕 배경은 10여년 지난 지금도 매력적이며 대체불가능하다"
 - "한국어 완벽 지원 + 패드/키보드&amp;마우스 지원"</p>
-<p><strong>부정 피드백:</strong><br />
-- "인터페이스가 구수한(올드한) 느낌"<br />
-- "내비게이션 지시선이 난잡하다"<br />
+<p><strong>부정 피드백:</strong>
+- "인터페이스가 구수한(올드한) 느낌"
+- "내비게이션 지시선이 난잡하다"
 - 불명확한 과금 정책 우려</p>
 <h4>인벤 커뮤니티</h4>
 <ul>
@@ -3721,15 +3476,19 @@ body {
 <li>커뮤니티 정서: 각 플랫폼별 주요 게시글 수렴도</li>
 </ul>
 <hr />
-<p><strong>최종 수정일</strong>: 2026년 4월 7일<br />
-<strong>데이터 신선도</strong>: 실시간 수집 (출시 직후)<br />
+<p><strong>최종 수정일</strong>: 2026년 4월 7일
+<strong>데이터 신선도</strong>: 실시간 수집 (출시 직후)
 <strong>다음 업데이트 예정</strong>: 2026년 4월 14일 (2주차 데이터 통합)</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-D">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>D. 기술/품질 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-D" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>D. 기술/품질 분석</h1>
 <h2>게임명</h2>
 <p>Tom Clancy's The Division Resurgence (iOS/Android)</p>
 <h2>출시/분석 기간</h2>
@@ -4739,18 +4498,22 @@ body {
 <li>추가 정보는 4월 초 공개 자료 중심</li>
 </ul>
 <hr />
-<p><strong>문서 작성일</strong>: 2026.04.07<br />
-<strong>데이터 수집 마감</strong>: 2026.04.07<br />
+<p><strong>문서 작성일</strong>: 2026.04.07
+<strong>데이터 수집 마감</strong>: 2026.04.07
 <strong>상태</strong>: 초안 (내부 데이터 보완 대기)</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-E">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>E. 수익화 모델(BM) 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-E" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>E. 수익화 모델(BM) 분석</h1>
 <h2>개요</h2>
 <p>The Division Resurgence는 <strong>무료-투-플레이(F2P) 기반 코스메틱 중심 수익화 모델</strong>을 채택하고 있다. Ubisoft는 게임 출시 초기부터 "P2W 없음, 코스메틱만 판매" 원칙을 강조하고 있으며, 핵심 콘텐츠(스토리, 맵, 강력한 장비)는 게임플레이를 통해 무료로 획득 가능하다.</p>
-<p><strong>출시 시점</strong>: 2026년 3월 31일 글로벌 동시 출시 (iOS/Android)<br />
+<p><strong>출시 시점</strong>: 2026년 3월 31일 글로벌 동시 출시 (iOS/Android)
 <strong>분석 시점</strong>: 2026년 4월 7일</p>
 <hr />
 <h2>수집 데이터</h2>
@@ -4965,23 +4728,23 @@ body {
 <hr />
 <h3>3. 과금 강도에 대한 유저 반응</h3>
 <h4>A. 커뮤니티 반응 (출시 후 7일 기준)</h4>
-<p><strong>긍정적 평가:</strong><br />
-- "전혀 공격적이지 않음 (not overly aggressive)"<br />
-- "배경에 흐르는 정도 (sits in the background, occasionally tapping on the shoulder)"<br />
-- "무료로도 충분히 즐길 수 있음"<br />
+<p><strong>긍정적 평가:</strong>
+- "전혀 공격적이지 않음 (not overly aggressive)"
+- "배경에 흐르는 정도 (sits in the background, occasionally tapping on the shoulder)"
+- "무료로도 충분히 즐길 수 있음"
 - "코스메틱 전용이므로 게임플레이 불리 없음"</p>
-<p><strong>우려사항:</strong><br />
-- "공격적인 수익화 (aggressive monetization)" 지적 (GamingBoulevard 평가)<br />
-- "밀폐된 캐시 시스템/루트박스 구조가 의문의 여지 있음"<br />
-- "모바일 게이머가 많은 시장(인도, 필리핀, 한국)에서 P2W 허용도 높아 우려"<br />
+<p><strong>우려사항:</strong>
+- "공격적인 수익화 (aggressive monetization)" 지적 (GamingBoulevard 평가)
+- "밀폐된 캐시 시스템/루트박스 구조가 의문의 여지 있음"
+- "모바일 게이머가 많은 시장(인도, 필리핀, 한국)에서 P2W 허용도 높아 우려"
 - "배경 뒤에 숨겨진 복잡한 이코노미 시스템이 투명하지 않음"</p>
 <h4>B. P2W 논란 현황</h4>
-<p><strong>개발사 입장:</strong><br />
-- 공식 FAQ: "게임은 P2W가 아님. 무기, 장비, 능력, 강화는 게임플레이로만 획득 가능"<br />
-- 프로듀서 Pierre-Hughes Puechlong: "코스메틱만 판매하는 것이 수익화 철학"<br />
+<p><strong>개발사 입장:</strong>
+- 공식 FAQ: "게임은 P2W가 아님. 무기, 장비, 능력, 강화는 게임플레이로만 획득 가능"
+- 프로듀서 Pierre-Hughes Puechlong: "코스메틱만 판매하는 것이 수익화 철학"
 - "강력한 Gear Set과 Exotic 무기는 Heroic 미션 완료, Dark Zone 높은 랭크 달성으로만 획득"</p>
-<p><strong>플레이어 검증:</strong><br />
-- 출시 후 1주일 기준으로 "P2W 강하지 않음" 평가 우세<br />
+<p><strong>플레이어 검증:</strong>
+- 출시 후 1주일 기준으로 "P2W 강하지 않음" 평가 우세
 - 다만 "장기 수익화 방향 불확실성(long-term monetization uncertainty)" 지적</p>
 <h4>C. 과금 설계 특이점</h4>
 <ol>
@@ -5128,10 +4891,10 @@ body {
 <blockquote>
 <p>"게임은 완전히 무료. 진정으로 돈 없이도 즐길 수 있다. 우리의 수익화는 '구체적인 커스터마이제이션 요소' 즉, <strong>코스메틱에서만 나온다</strong>."</p>
 </blockquote>
-<p><strong>주요 원칙:</strong><br />
-1. <strong>진입 장벽 제로</strong>: 모든 핵심 스토리, 맵, 콘텐츠 무료 제공<br />
-2. <strong>코스메틱 전용 판매</strong>: 외형 맞춤화만 유료, 기능성은 무료<br />
-3. <strong>P2W 명시 거부</strong>: 공식 FAQ에서 "게임은 P2W가 아님" 공식 표명<br />
+<p><strong>주요 원칙:</strong>
+1. <strong>진입 장벽 제로</strong>: 모든 핵심 스토리, 맵, 콘텐츠 무료 제공
+2. <strong>코스메틱 전용 판매</strong>: 외형 맞춤화만 유료, 기능성은 무료
+3. <strong>P2W 명시 거부</strong>: 공식 FAQ에서 "게임은 P2W가 아님" 공식 표명
 4. <strong>시즌 콘텐츠 무료</strong>: 분기별 신규 스토리/활동은 배틀패스 페이월 없음</p>
 <h4>B. 수익화 설계 의도</h4>
 <ul>
@@ -5140,9 +4903,9 @@ body {
 <li><strong>장기 운영</strong>: 출시 초기 유저 신뢰 확보 후 점진적 수익화 확대 전략</li>
 </ul>
 <h4>C. 실제 운영 방식과의 괴리</h4>
-<p><strong>공식 입장 vs. 실제 커뮤니티 경험:</strong><br />
-- 공식: "코스메틱만" → 실제: 배틀패스, 구독, 프리미엄 통화 다층 구조<br />
-- 공식: "공격적이지 않음" → 실제: "중간~높은 수준 공격성" 평가도 있음<br />
+<p><strong>공식 입장 vs. 실제 커뮤니티 경험:</strong>
+- 공식: "코스메틱만" → 실제: 배틀패스, 구독, 프리미엄 통화 다층 구조
+- 공식: "공격적이지 않음" → 실제: "중간~높은 수준 공격성" 평가도 있음
 - 공식: "P2W 없음" → 실제: 장비 강화 시간 단축 등 QoL 우위로 간접 우위 가능</p>
 <hr />
 <h2>데이터 출처 목록</h2>
@@ -5296,14 +5059,14 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>출처 등급 설명:</strong><br />
-- <strong>공식 1차</strong>: Ubisoft 공식 보도 또는 공식 채널<br />
-- <strong>공식 FAQ</strong>: 공식 지원 센터<br />
-- <strong>인터뷰</strong>: 개발진 공식 인터뷰<br />
-- <strong>게임 미디어/산업 분석</strong>: 게임 언론사 리뷰/분석<br />
+<p><strong>출처 등급 설명:</strong>
+- <strong>공식 1차</strong>: Ubisoft 공식 보도 또는 공식 채널
+- <strong>공식 FAQ</strong>: 공식 지원 센터
+- <strong>인터뷰</strong>: 개발진 공식 인터뷰
+- <strong>게임 미디어/산업 분석</strong>: 게임 언론사 리뷰/분석
 - <strong>가이드/커뮤니티</strong>: 유저 가이드 및 커뮤니티 정보</p>
-<p><strong>교차검증:</strong><br />
-- 완전: 3개 이상 출처에서 동일 정보 확인<br />
+<p><strong>교차검증:</strong>
+- 완전: 3개 이상 출처에서 동일 정보 확인
 - 부분: 2개 출처 또는 공신력 있는 1개 출처만 확인</p>
 <hr />
 <h2>핵심 발견 요약</h2>
@@ -5511,18 +5274,22 @@ body {
 <li>분기별 신규 구독/배틀패스 추가 출시 등급</li>
 </ol>
 <hr />
-<p><strong>작성일</strong>: 2026년 4월 7일<br />
-<strong>데이터 수집 기준일</strong>: 2026년 3월 31일 ~ 4월 7일 (출시 후 1주일)<br />
+<p><strong>작성일</strong>: 2026년 4월 7일
+<strong>데이터 수집 기준일</strong>: 2026년 3월 31일 ~ 4월 7일 (출시 후 1주일)
 <strong>분석 완성도</strong>: 80% (정확한 가격 데이터, 한국 시장 구체치 미확인)</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-F">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>영역 F: 경쟁작 비교 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-F" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>영역 F: 경쟁작 비교 분석</h1>
 <h2>The Division Resurgence 런칭 성과 분석</h2>
-<p><strong>분석 대상</strong>: Tom Clancy's The Division Resurgence (iOS/Android)<br />
-<strong>출시일</strong>: 2026.03.31<br />
+<p><strong>분석 대상</strong>: Tom Clancy's The Division Resurgence (iOS/Android)
+<strong>출시일</strong>: 2026.03.31
 <strong>분석 일시</strong>: 2026.04.07</p>
 <hr />
 <h2>1. 경쟁작 선정 및 근거</h2>
@@ -5582,10 +5349,10 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>선정 기준</strong>:<br />
-- 동일 장르(모바일 슈터/TPS/루터슈터) 주요 경쟁작<br />
-- 출시 시점: 최근 3년 내(2024~2026)<br />
-- 글로벌 인지도와 다운로드 기준<br />
+<p><strong>선정 기준</strong>:
+- 동일 장르(모바일 슈터/TPS/루터슈터) 주요 경쟁작
+- 출시 시점: 최근 3년 내(2024~2026)
+- 글로벌 인지도와 다운로드 기준
 - Division Resurgence와 유사한 장르/플레이 스타일</p>
 <hr />
 <h2>2. 경쟁작별 기본 정보</h2>
@@ -5893,10 +5660,10 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>주의</strong>:<br />
-- PUBG Mobile (2018): 초기 모바일 게임으로서 가장 높은 초기 성과, 그러나 시장 규모 차이 있음<br />
-- Warzone Mobile: AAA IP 기반이나 기대 대비 낮은 성과, 이후 급락<br />
-- Valorant Mobile: 중국 iOS만 데이터(안드로이드 미포함), 글로벌 미출시 상태<br />
+<p><strong>주의</strong>:
+- PUBG Mobile (2018): 초기 모바일 게임으로서 가장 높은 초기 성과, 그러나 시장 규모 차이 있음
+- Warzone Mobile: AAA IP 기반이나 기대 대비 낮은 성과, 이후 급락
+- Valorant Mobile: 중국 iOS만 데이터(안드로이드 미포함), 글로벌 미출시 상태
 - Division Resurgence: 출시 1주 데이터 미공개</p>
 <hr />
 <h3>3.2 매출 성과</h3>
@@ -5976,9 +5743,9 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>주의</strong>:<br />
-- Warzone Mobile: 초기 $1.4M(4일)은 AAA IP 기반으로 호조였으나, 2개월 후 $490K로 급락하며 궁극적으로 서비스 종료<br />
-- Valorant Mobile: 중국 iOS만 데이터(안드로이드, 글로벌 미포함) → 실제 전체 매출은 상당히 높을 것으로 추정<br />
+<p><strong>주의</strong>:
+- Warzone Mobile: 초기 $1.4M(4일)은 AAA IP 기반으로 호조였으나, 2개월 후 $490K로 급락하며 궁극적으로 서비스 종료
+- Valorant Mobile: 중국 iOS만 데이터(안드로이드, 글로벌 미포함) → 실제 전체 매출은 상당히 높을 것으로 추정
 - Division Resurgence: 공식 매출 데이터 미공개 상태</p>
 <hr />
 <h2>4. 게임 특성 비교</h2>
@@ -6327,18 +6094,18 @@ body {
                 │
                 └─────────────────────► 접근성 (Accessibility) 높음
 </code></pre>
-<p><strong>축 설명</strong>:<br />
-- <strong>X축(접근성)</strong>: 신규 유저의 게임 시작/이해 용이도<br />
-  - 좌측: 진입장벽 높음(학습곡선 가파름)<br />
+<p><strong>축 설명</strong>:
+- <strong>X축(접근성)</strong>: 신규 유저의 게임 시작/이해 용이도
+  - 좌측: 진입장벽 높음(학습곡선 가파름)
   - 우측: 진입장벽 낮음(즉각적 재미)</p>
 <ul>
 <li><strong>Y축(깊이)</strong>: 게임플레이의 전략적 복잡성, 숙련도에 따른 실력차</li>
 <li>상측: 깊이 높음(전술, 경제, 능력 활용 등)</li>
 <li>하측: 깊이 낮음(아케이드식 단순성)</li>
 </ul>
-<p><strong>포지셔닝 분석</strong>:<br />
-1. <strong>Arena Breakout</strong>: 우측 상단(높은 깊이, 중하 접근성)<br />
-   - Tarkov 스타일 리얼리즘, 하드코어 유저 타겟<br />
+<p><strong>포지셔닝 분석</strong>:
+1. <strong>Arena Breakout</strong>: 우측 상단(높은 깊이, 중하 접근성)
+   - Tarkov 스타일 리얼리즘, 하드코어 유저 타겟
    - 초보자 진입장벽 높음</p>
 <ol>
 <li><strong>Valorant Mobile</strong>: 우측 상단(높은 깊이, 중상 접근성)</li>
@@ -6549,15 +6316,15 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>실패 요인 분석</strong>:<br />
-1. <strong>초기 기대값 &gt; 실제</strong>: AAA IP에도 불구하고 기대 대비 낮은 성과<br />
-2. <strong>빠른 플레이어 이탈</strong>: 2주 후 급격한 매출 감소<br />
-3. <strong>캐주얼화 거부</strong>: 하드코어 배틀로얄에 모바일 유저가 적응 어려움<br />
-4. <strong>콘솔/PC 연계 미흡</strong>: 크로스플랫폼 진행률에도 유저 확보 실패<br />
+<p><strong>실패 요인 분석</strong>:
+1. <strong>초기 기대값 &gt; 실제</strong>: AAA IP에도 불구하고 기대 대비 낮은 성과
+2. <strong>빠른 플레이어 이탈</strong>: 2주 후 급격한 매출 감소
+3. <strong>캐주얼화 거부</strong>: 하드코어 배틀로얄에 모바일 유저가 적응 어려움
+4. <strong>콘솔/PC 연계 미흡</strong>: 크로스플랫폼 진행률에도 유저 확보 실패
 5. <strong>지속 업데이트 부족</strong>: 플레이어 유지 전략 부재</p>
-<p><strong>The Division에의 시사점</strong>:<br />
-- IP 인지도만으로는 충분하지 않음<br />
-- 모바일 특화 게임플레이 필수<br />
+<p><strong>The Division에의 시사점</strong>:
+- IP 인지도만으로는 충분하지 않음
+- 모바일 특화 게임플레이 필수
 - 초기 2~4주 플레이어 유지가 성패 결정</p>
 <hr />
 <h2>8. 경쟁 강도 분석</h2>
@@ -6742,8 +6509,8 @@ body {
 <li>배틀로얄은 포화(PUBG, Warzone 실패)</li>
 <li><strong>결과적으로 Division은 니치 시장(루터+오픈월드+RPG) 공략이 유리</strong></li>
 </ul>
-<p><strong>성공 가능성</strong>: 50~60%<br />
-- 긍정 요인: IP, RPG 깊이, PvE+PvP 혼합<br />
+<p><strong>성공 가능성</strong>: 50~60%
+- 긍정 요인: IP, RPG 깊이, PvE+PvP 혼합
 - 위험 요인: 신작 리스크, 높은 진입장벽, 기대값 관리 어려움</p>
 <hr />
 <h2>11. 데이터 출처 및 수집 일시</h2>
@@ -6802,16 +6569,20 @@ body {
 <li><strong>미확인 항목</strong>: Division Resurgence 초기 다운로드/매출 공식 수치 (공개 전)</li>
 </ul>
 <hr />
-<p><strong>문서 작성</strong>: 2026.04.07<br />
-<strong>작성자</strong>: 모바일 게임 분석팀<br />
-<strong>분류</strong>: 출시 성과 분석 - 경쟁작 비교<br />
+<p><strong>문서 작성</strong>: 2026.04.07
+<strong>작성자</strong>: 모바일 게임 분석팀
+<strong>분류</strong>: 출시 성과 분석 - 경쟁작 비교
 <strong>갱신 예정</strong>: 2026.04.14 (1주차 공식 성과 발표 후)</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-G">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>G. 마케팅/미디어 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-G" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>G. 마케팅/미디어 분석</h1>
 <h2>The Division Resurgence 런칭 성과 분석</h2>
 <p><strong>분석 기준일</strong>: 2026.04.07 | <strong>게임 출시일</strong>: 2026.03.31</p>
 <hr />
@@ -6887,15 +6658,15 @@ body {
 </tbody>
 </table>
 <h3>리뷰 종합 평가</h3>
-<p><strong>긍정 요소:</strong><br />
-- 모바일 플랫폼에서 콘솔 수준의 정교한 슈팅 게임 플레이 구현<br />
-- 풍부한 콘텐츠 (100개 이상의 활동, 광활한 오픈월드, 다중 게임 모드)<br />
-- 세련된 터치 조작 및 UI 설계<br />
-- The Division 프랜차이즈의 정통성 유지<br />
+<p><strong>긍정 요소:</strong>
+- 모바일 플랫폼에서 콘솔 수준의 정교한 슈팅 게임 플레이 구현
+- 풍부한 콘텐츠 (100개 이상의 활동, 광활한 오픈월드, 다중 게임 모드)
+- 세련된 터치 조작 및 UI 설계
+- The Division 프랜차이즈의 정통성 유지
 - 무료-투-플레이 모델의 적절한 수익화 (중반까지 진행에 불리하지 않음)</p>
-<p><strong>부정 요소:</strong><br />
-- 모바일 기기에 따른 그래픽 품질 편차 (구형 디바이스에서는 PS2 수준으로 낮아짐)<br />
-- 침입적인 모바일 게임 요소 (과다한 메뉴 중첩, 강제성 있는 판매 유도)<br />
+<p><strong>부정 요소:</strong>
+- 모바일 기기에 따른 그래픽 품질 편차 (구형 디바이스에서는 PS2 수준으로 낮아짐)
+- 침입적인 모바일 게임 요소 (과다한 메뉴 중첩, 강제성 있는 판매 유도)
 - 론칭 당일 서버 안정성 문제</p>
 <hr />
 <h2>2. 한국 매체 보도</h2>
@@ -6948,9 +6719,9 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>한국 매체 리뷰 특성:</strong><br />
-- 주요 한국 게임 매체(게임메카, 인벤, 루리웹, 디스이즈게임)의 공식 리뷰 기사 발견 미흡<br />
-- 한국 커뮤니티는 주로 App Store 사용자 리뷰와 블로그/유튜브 콘텐츠에서 의견 형성<br />
+<p><strong>한국 매체 리뷰 특성:</strong>
+- 주요 한국 게임 매체(게임메카, 인벤, 루리웹, 디스이즈게임)의 공식 리뷰 기사 발견 미흡
+- 한국 커뮤니티는 주로 App Store 사용자 리뷰와 블로그/유튜브 콘텐츠에서 의견 형성
 - App Store Korea 평가 및 리뷰 데이터 확인 가능 (https://apps.apple.com/kr/app/the-division-resurgence/)</p>
 <hr />
 <h2>3. Metacritic / OpenCritic 메타 점수</h2>
@@ -6984,10 +6755,10 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>메타 점수 집계 현황:</strong><br />
-- 출시 초기(3월 31일~4월 7일)로 인해 Metacritic 및 OpenCritic에 메타 점수 집계가 진행 중<br />
-- 비평가 리뷰가 충분히 수집되지 않은 상태<br />
-- 향후 1-2주 내 메타 점수 공식 발표 예상<br />
+<p><strong>메타 점수 집계 현황:</strong>
+- 출시 초기(3월 31일~4월 7일)로 인해 Metacritic 및 OpenCritic에 메타 점수 집계가 진행 중
+- 비평가 리뷰가 충분히 수집되지 않은 상태
+- 향후 1-2주 내 메타 점수 공식 발표 예상
 - 모바일 게임의 특성상 PC/콘솔 게임보다 리뷰 집계 속도가 느릴 수 있음</p>
 <hr />
 <h2>4. 유튜브 커버리지 및 콘텐츠 분석</h2>
@@ -7054,10 +6825,10 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>공식 채널 성과 종합:</strong><br />
-- Ubisoft 공식 런칭 트레일러: 약 396만 조회 (높은 도달율)<br />
-- IGN 파트너십: 약 78천 조회 (높은 신뢰도)<br />
-- 전체 공식 채널 조회수 합계: 약 414만 조회수 기록<br />
+<p><strong>공식 채널 성과 종합:</strong>
+- Ubisoft 공식 런칭 트레일러: 약 396만 조회 (높은 도달율)
+- IGN 파트너십: 약 78천 조회 (높은 신뢰도)
+- 전체 공식 채널 조회수 합계: 약 414만 조회수 기록
 - 좋아요 비율: 약 0.03~0.05% (일반 기준 양호)</p>
 <h4>4-2. 스폰서 콘텐츠 (Ubisoft 유료 프로모션)</h4>
 <table>
@@ -7121,10 +6892,10 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>GCROCK 크리에이터 성과:</strong><br />
-- 론칭일 전일 라이브 스트림 독점 게임플레이 배포<br />
-- 콘텐츠당 평균 13,268 조회수 기록<br />
-- 스폰서 공시: "Thank you @Ubisoft for sponsoring this [video/stream]!" 명시<br />
+<p><strong>GCROCK 크리에이터 성과:</strong>
+- 론칭일 전일 라이브 스트림 독점 게임플레이 배포
+- 콘텐츠당 평균 13,268 조회수 기록
+- 스폰서 공시: "Thank you @Ubisoft for sponsoring this [video/stream]!" 명시
 - 크리에이터 코드 제공: <code>403-JTD-K6Y-LKK</code> (게임 내 보상 연계)</p>
 <h4>4-3. 오가닉 콘텐츠 (비스폰서 일반 크리에이터)</h4>
 <table>
@@ -7199,10 +6970,10 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>오가닉 콘텐츠 성과:</strong><br />
-- GameRiot (Ubisoft 코드 제공): 약 55.8천 조회 - 최고 조회수 달성<br />
-- Techzamazing (오가닉): 약 44.4천 조회<br />
-- 장시간 콘텐츠(30분 이상): 평균 38.9천 조회수<br />
+<p><strong>오가닉 콘텐츠 성과:</strong>
+- GameRiot (Ubisoft 코드 제공): 약 55.8천 조회 - 최고 조회수 달성
+- Techzamazing (오가닉): 약 44.4천 조회
+- 장시간 콘텐츠(30분 이상): 평균 38.9천 조회수
 - 숏폼 콘텐츠(Shorts): 약 126.9천 조회 (바이럴 가능성)</p>
 <h3>유튜브 콘텐츠 추정 성과 종합</h3>
 <table>
@@ -7283,20 +7054,20 @@ body {
 </tbody>
 </table>
 <h3>5-2. 론칭 초기 커뮤니티 센티먼트</h3>
-<p><strong>긍정 반응 (주요 테마):</strong><br />
-- "콘솔 게임을 모바일에서 즐길 수 있다는 것이 놀랍다" (Brian Menard 리뷰 콘텐츠)<br />
-- 정교한 조작감과 그래픽 품질에 대한 칭찬<br />
-- The Division 프랜차이즈 정통성 유지에 대한 긍정 평가<br />
+<p><strong>긍정 반응 (주요 테마):</strong>
+- "콘솔 게임을 모바일에서 즐길 수 있다는 것이 놀랍다" (Brian Menard 리뷰 콘텐츠)
+- 정교한 조작감과 그래픽 품질에 대한 칭찬
+- The Division 프랜차이즈 정통성 유지에 대한 긍정 평가
 - 풍부한 콘텐츠량 (100개 이상의 활동)에 대한 만족도</p>
-<p><strong>부정/우려 반응 (주요 테마):</strong><br />
-- <strong>론칭 서버 문제</strong>: 아시아 및 오세아니아 서버 로그인 문제로 인한 론칭 연기<br />
-- 유럽/미국 서버 론칭 몇 시간 연기 조치 (X 공식 공지)<br />
-- "Connection Error", "Login Failed" 등 연결 장애 보도 다수<br />
-- 서버 연결 부하로 인한 높은 이탈율 우려<br />
+<p><strong>부정/우려 반응 (주요 테마):</strong>
+- <strong>론칭 서버 문제</strong>: 아시아 및 오세아니아 서버 로그인 문제로 인한 론칭 연기
+- 유럽/미국 서버 론칭 몇 시간 연기 조치 (X 공식 공지)
+- "Connection Error", "Login Failed" 등 연결 장애 보도 다수
+- 서버 연결 부하로 인한 높은 이탈율 우려
 - 침입적인 모바일 게임 요소(과도한 메뉴 깊이, 강제 판매 유도)에 대한 비판</p>
-<p><strong>커뮤니티 활동 지표:</strong><br />
-- 론칭일 X 포스트: 147.6K 뷰 (강한 초기 관심도)<br />
-- Instagram 팔로워 수: 3,587 (출시 초기 매우 낮음 - 향후 증가 추정)<br />
+<p><strong>커뮤니티 활동 지표:</strong>
+- 론칭일 X 포스트: 147.6K 뷰 (강한 초기 관심도)
+- Instagram 팔로워 수: 3,587 (출시 초기 매우 낮음 - 향후 증가 추정)
 - Discord 공식 채널: 활발히 운영 중 (정확한 멤버 수 미확인)</p>
 <hr />
 <h2>6. 마케팅 캠프 및 홍보 활동</h2>
@@ -7422,20 +7193,20 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>인플루언서 협력 특징:</strong><br />
-- 주요 스폰서: GCROCK (11시간 론칭 라이브 스트림)<br />
-- 크리에이터 코드 활용: 게임 내 보상 연계로 홍보 인센티브 제공<br />
-- 오가닉 콘텐츠 자발적 확산: 높은 게임 품질에 따른 자발적 콘텐츠 창작 확산<br />
+<p><strong>인플루언서 협력 특징:</strong>
+- 주요 스폰서: GCROCK (11시간 론칭 라이브 스트림)
+- 크리에이터 코드 활용: 게임 내 보상 연계로 홍보 인센티브 제공
+- 오가닉 콘텐츠 자발적 확산: 높은 게임 품질에 따른 자발적 콘텐츠 창작 확산
 - 국내 크리에이터 확인 미흡: 대부분 영어권 크리에이터 중심</p>
 <h3>6-3. 마케팅 규모 추정</h3>
-<p><strong>마케팅 활동 범위:</strong><br />
-- 공식 영상 광고: 3~4개 (공식 채널)<br />
-- 인플루언서 협력: 최소 2~3명 (GCROCK, GameRiot 등 대표)<br />
-- 소셜미디어 공식 운영: X, Instagram, Discord 3개 플랫폼<br />
+<p><strong>마케팅 활동 범위:</strong>
+- 공식 영상 광고: 3~4개 (공식 채널)
+- 인플루언서 협력: 최소 2~3명 (GCROCK, GameRiot 등 대표)
+- 소셜미디어 공식 운영: X, Instagram, Discord 3개 플랫폼
 - Pre-Registration 캠페인: 글로벌 규모</p>
-<p><strong>마케팅 도달 범위 추정:</strong><br />
-- 유튜브 총 도달율: 약 480만+ 조회<br />
-- 공식 소셜 미디어: X (147.6K 뷰), Instagram (3,587 팔로워)<br />
+<p><strong>마케팅 도달 범위 추정:</strong>
+- 유튜브 총 도달율: 약 480만+ 조회
+- 공식 소셜 미디어: X (147.6K 뷰), Instagram (3,587 팔로워)
 - 총 마케팅 리치: 약 500만+ 임프레션 (최소 추정)</p>
 <hr />
 <h2>7. 론칭 초기 기술 문제 및 미디어 반응</h2>
@@ -7478,23 +7249,23 @@ body {
 </tr>
 </tbody>
 </table>
-<p><strong>주요 기술 문제:</strong><br />
-- 서버 연결 오류: 39건 (71% 비중)<br />
-- 로그인 실패: 10건 (18% 비중)<br />
-- 연결 해제: 4건 (7% 비중)<br />
+<p><strong>주요 기술 문제:</strong>
+- 서버 연결 오류: 39건 (71% 비중)
+- 로그인 실패: 10건 (18% 비중)
+- 연결 해제: 4건 (7% 비중)
 - 기타: 2건 (4% 비중)</p>
 <h3>7-2. 미디어 및 커뮤니티 반응</h3>
-<p><strong>부정 보도:</strong><br />
-- GameRant: "The Division Suffers Server Problems on Launch Day"<br />
-- Technobezz: "Is Tom Clancy's The Division: Resurgence Down?" (주요 아웃리치 보도)<br />
+<p><strong>부정 보도:</strong>
+- GameRant: "The Division Suffers Server Problems on Launch Day"
+- Technobezz: "Is Tom Clancy's The Division: Resurgence Down?" (주요 아웃리치 보도)
 - Gamebezz: 서버 상태 페이지 운영 (지속적 모니터링)</p>
-<p><strong>공식 대응:</strong><br />
-- Ubisoft 공식 X 채널: 실시간 서버 상태 업데이트<br />
-- 공식 Discord: 커뮤니티 실시간 지원<br />
+<p><strong>공식 대응:</strong>
+- Ubisoft 공식 X 채널: 실시간 서버 상태 업데이트
+- 공식 Discord: 커뮤니티 실시간 지원
 - 공식 도움말 센터: 연결 오류 해결 가이드 배포</p>
-<p><strong>커뮤니티 영향:</strong><br />
-- 초기 유저 이탈 우려 (론칭 첫 몇 시간)<br />
-- 하지만 빠른 서버 안정화로 부정적 여파 최소화<br />
+<p><strong>커뮤니티 영향:</strong>
+- 초기 유저 이탈 우려 (론칭 첫 몇 시간)
+- 하지만 빠른 서버 안정화로 부정적 여파 최소화
 - 서버 문제로 인한 네거티브 미디어 보도 제한적 (단기 이슈로 처리)</p>
 <hr />
 <h2>8. 종합 평가 및 인사이트</h2>
@@ -7584,33 +7355,37 @@ body {
 </ul>
 <hr />
 <h2>10. 메모 및 데이터 수집 한계</h2>
-<p><strong>데이터 수집 한계:</strong><br />
-1. <strong>웹 접근 제한</strong>: Pocket Gamer, Pocket Tactics, GameSpot 등 주요 사이트 직접 접근 불가 (네트워크 프록시 차단)<br />
-2. <strong>한국 매체 리뷰 부재</strong>: 게임메카, 인벤, 루리웹의 공식 리뷰 기사 발견 미흡<br />
-3. <strong>Metacritic 메타 점수 미발표</strong>: 출시 초기(1주일)로 인해 아직 공식 메타 점수 미집계<br />
-4. <strong>소셜미디어 상세 분석 제한</strong>: Facebook/Instagram의 세부 감정 분석 불가 (로그인 필요)<br />
+<p><strong>데이터 수집 한계:</strong>
+1. <strong>웹 접근 제한</strong>: Pocket Gamer, Pocket Tactics, GameSpot 등 주요 사이트 직접 접근 불가 (네트워크 프록시 차단)
+2. <strong>한국 매체 리뷰 부재</strong>: 게임메카, 인벤, 루리웹의 공식 리뷰 기사 발견 미흡
+3. <strong>Metacritic 메타 점수 미발표</strong>: 출시 초기(1주일)로 인해 아직 공식 메타 점수 미집계
+4. <strong>소셜미디어 상세 분석 제한</strong>: Facebook/Instagram의 세부 감정 분석 불가 (로그인 필요)
 5. <strong>인플루언서 계약금 규모 미확인</strong>: 스폰서십 규모 및 비용 관련 정보 미확인</p>
-<p><strong>향후 추적 필요 항목:</strong><br />
-- Metacritic 메타 점수 (1-2주 후 업데이트 예정)<br />
-- 한국 매체 리뷰 기사 (추가 모니터링 필요)<br />
-- App Store/Google Play 사용자 평점 및 리뷰 (장기 추적)<br />
-- Instagram/TikTok 팬 아트 및 UGC 확산 규모<br />
+<p><strong>향후 추적 필요 항목:</strong>
+- Metacritic 메타 점수 (1-2주 후 업데이트 예정)
+- 한국 매체 리뷰 기사 (추가 모니터링 필요)
+- App Store/Google Play 사용자 평점 및 리뷰 (장기 추적)
+- Instagram/TikTok 팬 아트 및 UGC 확산 규모
 - 한국 게이밍 커뮤니티(루리웹, DC 인사이드 게임 갤러리 등) 반응 모니터링</p>
 <hr />
-<p><strong>분석 완료일</strong>: 2026.04.07<br />
-<strong>분석자 (AI Agent)</strong>: Claude<br />
-<strong>데이터 수집 기간</strong>: 2026.03.31 ~ 2026.04.07 (런칭 후 7일)<br />
+<p><strong>분석 완료일</strong>: 2026.04.07
+<strong>분석자 (AI Agent)</strong>: Claude
+<strong>데이터 수집 기간</strong>: 2026.03.31 ~ 2026.04.07 (런칭 후 7일)
 <strong>신뢰도</strong>: 중상 (공식 채널/미디어 데이터 80% 확보, 한국 커뮤니티 데이터 30% 미흡)</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-H">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>H. 지역별 성과 차이 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-H" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>H. 지역별 성과 차이 분석</h1>
 <h2>개요</h2>
-<p>Tom Clancy's The Division Resurgence의 2026년 3월 31일 글로벌 출시 이후 지역별 성과 및 운영 전략 차이를 분석한 문서입니다.<br />
-- 분석 시점: 2026년 4월 7일 (출시 후 약 1주)<br />
-- 게임명: Tom Clancy's The Division Resurgence (iOS/Android)<br />
+<p>Tom Clancy's The Division Resurgence의 2026년 3월 31일 글로벌 출시 이후 지역별 성과 및 운영 전략 차이를 분석한 문서입니다.
+- 분석 시점: 2026년 4월 7일 (출시 후 약 1주)
+- 게임명: Tom Clancy's The Division Resurgence (iOS/Android)
 - 플랫폼: iOS, Android (일부 국가 제외)</p>
 <hr />
 <h2>수집 데이터</h2>
@@ -8711,12 +8486,16 @@ body {
 </table>
 <hr />
 <p><strong>문서 작성자 노트</strong>: 현재 분석은 게임 출시 직후 약 1주 시점의 제한된 공개 데이터 기반입니다. 장기적 지역별 성과 차이는 2~3주 후 데이터 축적 이후 보다 명확한 패턴이 드러날 것으로 예상됩니다.</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-I">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>I. Ubisoft 모바일 전략 맥락 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-I" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>I. Ubisoft 모바일 전략 맥락 분석</h1>
 <h2>개요</h2>
 <ul>
 <li>분석 대상: Ubisoft의 모바일 사업 전략과 The Division Resurgence의 전략적 위치</li>
@@ -9586,17 +9365,21 @@ body {
 <li><strong>한국 시장 정보 제한</strong>: Ubisoft의 한국 지역 특화 전략에 대한 공개 자료 극도로 제한</li>
 </ol>
 <hr />
-<p><strong>수집 완료</strong>: 2026년 4월 7일<br />
+<p><strong>수집 완료</strong>: 2026년 4월 7일
 <strong>최종 검토</strong>: 2026년 4월 7일</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-J">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>영역 J: 프랜차이즈 시너지 분석</h1>
-<p><strong>The Division Resurgence 런칭 성과 분석 프로젝트</strong><br />
-<strong>분석 기간</strong>: 2026.03.31 ~ 2026.04.07<br />
-<strong>게임명</strong>: Tom Clancy's The Division Resurgence (iOS/Android)<br />
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-J" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>영역 J: 프랜차이즈 시너지 분석</h1>
+<p><strong>The Division Resurgence 런칭 성과 분석 프로젝트</strong>
+<strong>분석 기간</strong>: 2026.03.31 ~ 2026.04.07
+<strong>게임명</strong>: Tom Clancy's The Division Resurgence (iOS/Android)
 <strong>분석자</strong>: 데이터 수집 에이전트</p>
 <hr />
 <h2>1. 디비전 프랜차이즈 현황</h2>
@@ -10032,9 +9815,9 @@ body {
 2024~2026 전략: 모바일 플랫폼 우선화
   └─ Heartland 취소 → Resurgence 자원 집중
 </code></pre>
-<p><strong>전략적 교훈</strong>:<br />
-1. <strong>F2P 멀티플 출시 전략 실패</strong>: 2개 F2P 타이틀로 플레이어 분산 우려<br />
-2. <strong>모바일 시장의 높은 ROI 인식</strong>: 콘솔 F2P보다 모바일 F2P가 더 유망<br />
+<p><strong>전략적 교훈</strong>:
+1. <strong>F2P 멀티플 출시 전략 실패</strong>: 2개 F2P 타이틀로 플레이어 분산 우려
+2. <strong>모바일 시장의 높은 ROI 인식</strong>: 콘솔 F2P보다 모바일 F2P가 더 유망
 3. <strong>개발 리스크 집중화</strong>: Heartland 콘솔/PC 개발 중단 → Resurgence 완성도 집중</p>
 <hr />
 <h2>6. Tom Clancy 브랜드 전체 모바일 전략</h2>
@@ -10101,9 +9884,9 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <li><strong>Anniversary Season 협력</strong>: Division 2에 Rainbow Six, Splinter Cell 스킨 추가 (브랜드 시너지)</li>
 <li><strong>Elite Squad 역할</strong>: 모든 Tom Clancy 모바일 게임 간 캐릭터/아이템 교류 허브 (계획)</li>
 </ul>
-<p><strong>출처</strong>:<br />
-- <a href="https://www.gamespress.com/RAINBOW-SIX-MOBILE-NOW-AVAILABLE-WORLDWIDE">Rainbow Six Mobile 공식</a><br />
-- <a href="https://elite-squad.fandom.com/wiki/Tom_Clancy's_Elite_Squad">Elite Squad Wiki</a><br />
+<p><strong>출처</strong>:
+- <a href="https://www.gamespress.com/RAINBOW-SIX-MOBILE-NOW-AVAILABLE-WORLDWIDE">Rainbow Six Mobile 공식</a>
+- <a href="https://elite-squad.fandom.com/wiki/Tom_Clancy's_Elite_Squad">Elite Squad Wiki</a>
 - <a href="https://news.ubisoft.com/en-us/article/5pVBLd1upCxSwirB01VQ9m/the-division-10th-anniversary-showcase-the-division-2-anniversary-season-and-roadmap-the-division-resurgence-launch-date">Ubisoft 뉴스</a></p>
 <h3>6.3 Ubisoft의 Tom Clancy IP 재편성 (2026)</h3>
 <table>
@@ -10276,10 +10059,10 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </table>
 <p><strong>결론</strong>: 프랜차이즈 전체 관점에서 시너지 &gt; 카니발라이제이션 우려</p>
 <h3>8.3 전략적 의의</h3>
-<p><strong>Ubisoft의 의도</strong>:<br />
-1. <strong>멀티플랫폼 IP 최대화</strong>: 콘솔/PC 코어 + 모바일 라이트 세그먼트 모두 커버<br />
-2. <strong>Heartland 취소의 보완</strong>: F2P 모바일 전략으로 콘솔 F2P 미진출 보완<br />
-3. <strong>10주년 기념 축제</strong>: Division 2 Anniversary Season과 Resurgence 동시 론칭으로 "프랜차이즈 대축제" 이미지 강화<br />
+<p><strong>Ubisoft의 의도</strong>:
+1. <strong>멀티플랫폼 IP 최대화</strong>: 콘솔/PC 코어 + 모바일 라이트 세그먼트 모두 커버
+2. <strong>Heartland 취소의 보완</strong>: F2P 모바일 전략으로 콘솔 F2P 미진출 보완
+3. <strong>10주년 기념 축제</strong>: Division 2 Anniversary Season과 Resurgence 동시 론칭으로 "프랜차이즈 대축제" 이미지 강화
 4. <strong>Tom Clancy 브랜드 통합</strong>: Rainbow Six Mobile, Division Resurgence 동시 활성화로 "Tom Clancy IP는 모바일도 경쟁력 있음" 메시지 전달</p>
 <hr />
 <h2>9. 데이터 수집 현황 및 제한사항</h2>
@@ -10411,17 +10194,21 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <li><strong>향후 모니터링 필요</strong>: 3개월~6개월 후 콘솔 vs 모바일 플레이타임 분산 정도 재평가 권장</li>
 </ul>
 <hr />
-<p><strong>보고서 작성 완료</strong><br />
-<strong>최종 검토일</strong>: 2026.04.07<br />
+<p><strong>보고서 작성 완료</strong>
+<strong>최종 검토일</strong>: 2026.04.07
 <strong>분류</strong>: 프랜차이즈 시너지 분석 (영역 J)</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-K">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>The Division Resurgence 라이브 서비스/콘텐츠 로드맵 분석</h1>
-<p><strong>수집일</strong>: 2026.04.07<br />
-<strong>게임</strong>: Tom Clancy's The Division Resurgence (iOS/Android)<br />
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-K" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>The Division Resurgence 라이브 서비스/콘텐츠 로드맵 분석</h1>
+<p><strong>수집일</strong>: 2026.04.07
+<strong>게임</strong>: Tom Clancy's The Division Resurgence (iOS/Android)
 <strong>출시일</strong>: 2026.03.31</p>
 <hr />
 <h2>1. 공식 로드맵 및 업데이트 계획</h2>
@@ -10483,8 +10270,8 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>출처</strong>:<br />
-- <a href="https://insider-gaming.com/the-division-2026-roadmap-ambitious-resurgence/">The Division's 2026 Roadmap is 'Ambitious' - Insider Gaming</a><br />
+<p><strong>출처</strong>:
+- <a href="https://insider-gaming.com/the-division-2026-roadmap-ambitious-resurgence/">The Division's 2026 Roadmap is 'Ambitious' - Insider Gaming</a>
 - <a href="https://alltoc.com/gaming/what-does-division-resurgence-april-2026-add">Rise Up Season Information</a></p>
 <hr />
 <h2>2. 시즌/배틀패스 구조</h2>
@@ -10683,8 +10470,8 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <ul>
 <li><strong>Discord 멤버</strong>: 17,576명 (2026.04.07 기준)</li>
 </ul>
-<p><strong>출처</strong>:<br />
-- <a href="https://discord.com/invite/tdresurgence">Join the TDResurgence Discord Server</a><br />
+<p><strong>출처</strong>:
+- <a href="https://discord.com/invite/tdresurgence">Join the TDResurgence Discord Server</a>
 - <a href="https://x.com/TheDivMobile/status/2031399689531306188">The Division Resurgence on X</a></p>
 <hr />
 <h2>5. 장기 운영 전략 및 비전</h2>
@@ -10955,19 +10742,23 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <li>Official Division Forums</li>
 </ol>
 <hr />
-<p><strong>최종 수정일</strong>: 2026.04.07<br />
-<strong>데이터 신뢰도</strong>: 공식 발표 기반 75% + 매체 보도 기반 25%<br />
+<p><strong>최종 수정일</strong>: 2026.04.07
+<strong>데이터 신뢰도</strong>: 공식 발표 기반 75% + 매체 보도 기반 25%
 <strong>분석자 주</strong>: 로드맵은 지속적으로 업데이트될 예정이므로 공식 채널 확인 필수</p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section" id="detail-L">
-      <span class="section-badge badge-detail">개별 상세 분석</span>
-      <h1>L. ASO(App Store Optimization) 분석</h1>
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-detail-L" style="display:none;">
+<div class="page-header detail-header">
+  <span class="page-badge badge-detail">개별 상세 분석</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>L. ASO(App Store Optimization) 분석</h1>
 <h2>개요</h2>
-<p>The Division Resurgence의 앱스토어 최적화 현황을 분석한 문서<br />
-- 분석 대상: iOS (Apple App Store), Android (Google Play Store)<br />
-- 수집 시점: 2026년 4월 7일 (출시 후 약 1주)<br />
+<p>The Division Resurgence의 앱스토어 최적화 현황을 분석한 문서
+- 분석 대상: iOS (Apple App Store), Android (Google Play Store)
+- 수집 시점: 2026년 4월 7일 (출시 후 약 1주)
 - 출시일: 2026년 3월 31일 (글로벌 동시 출시)</p>
 <hr />
 <h2>1. 앱스토어 페이지 구성</h2>
@@ -11093,8 +10884,8 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <hr />
 <h2>2. 앱 설명문 및 키워드</h2>
 <h3>iOS 앱 설명문 (App Store)</h3>
-<p><strong>제목</strong>: "Save the City in The Division Resurgence"<br />
-- 출처: https://apps.apple.com/us/iphone/story/id1870571569<br />
+<p><strong>제목</strong>: "Save the City in The Division Resurgence"
+- 출처: https://apps.apple.com/us/iphone/story/id1870571569
 - 출처등급: Tier 1</p>
 <p><strong>설명문 주요 내용</strong>:</p>
 <pre><code>게임의 핵심 가치 제안:
@@ -11163,14 +10954,14 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tbody>
 </table>
 <h3>Android 앱 설명문 (Google Play)</h3>
-<p>앱 설명문의 구조:<br />
-1. 게임 개요: "Free-to-play third-person RPG shooter mobile game set in a massive urban open world"<br />
-2. 주요 기능:<br />
-   - Intense PVE combat<br />
-   - Competitive PVP modes<br />
-   - Dark Zone PvPvE experience<br />
-3. 커스터마이제이션<br />
-4. 전문화 선택<br />
+<p>앱 설명문의 구조:
+1. 게임 개요: "Free-to-play third-person RPG shooter mobile game set in a massive urban open world"
+2. 주요 기능:
+   - Intense PVE combat
+   - Competitive PVP modes
+   - Dark Zone PvPvE experience
+3. 커스터마이제이션
+4. 전문화 선택
 5. 살아있는 게임 플래폼으로서의 약속</p>
 <p><strong>출처</strong>: https://play.google.com/store/apps/details?id=com.ubisoft.the.division.mobile.combat.shooting.open.world.rpg</p>
 <hr />
@@ -11206,8 +10997,8 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>분류 배경</strong>:<br />
-- Third-person 슈터 게임으로 액션 요소가 강조됨<br />
+<p><strong>분류 배경</strong>:
+- Third-person 슈터 게임으로 액션 요소가 강조됨
 - 복잡한 RPG 시스템 (loot, customization, progression)으로 인해 RPG 카테고리도 적절</p>
 <h3>Android (Google Play)</h3>
 <table>
@@ -11303,9 +11094,9 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>제약사항</strong>:<br />
-- 앱스토어 직접 접근이 차단되어 실제 순위 데이터 미확인<br />
-- 검색 가시성 데이터는 추정치 기반<br />
+<p><strong>제약사항</strong>:
+- 앱스토어 직접 접근이 차단되어 실제 순위 데이터 미확인
+- 검색 가시성 데이터는 추정치 기반
 - 실제 ASO 성능은 Sensor Tower, Mobile Action 등 전문 도구로 확인 필요</p>
 <hr />
 <h2>5. 경쟁작 ASO 비교</h2>
@@ -11364,9 +11155,9 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>출처</strong>:<br />
-- Division: https://apps.apple.com/us/app/the-division-resurgence/id1606349410<br />
-- Warzone Mobile: https://appleinsider.com/articles/24/03/21/call-of-duty-warzone-mobile-deploys-onto-iphone-and-ipad<br />
+<p><strong>출처</strong>:
+- Division: https://apps.apple.com/us/app/the-division-resurgence/id1606349410
+- Warzone Mobile: https://appleinsider.com/articles/24/03/21/call-of-duty-warzone-mobile-deploys-onto-iphone-and-ipad
 - Warzone 서비스 종료: https://www.callofduty.com/blog/2024/03/call-of-duty-warzone-mobile-official-live-worldwide-announcement (암시적)</p>
 <h3>5.2 Arena Breakout (Realistic FPS)</h3>
 <table>
@@ -11435,19 +11226,19 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>출처</strong>:<br />
-- Division: 앞서 수집 데이터<br />
-- Arena Breakout: https://www.esports.net/news/mobile-games/arena-breakout-how-to-download-requirements-and-more/<br />
+<p><strong>출처</strong>:
+- Division: 앞서 수집 데이터
+- Arena Breakout: https://www.esports.net/news/mobile-games/arena-breakout-how-to-download-requirements-and-more/
 - Arena Breakout 시스템: https://arena-breakout.fandom.com/wiki/Device_Requirement</p>
 <h3>5.3 경쟁 포지셔닝 분석</h3>
-<p><strong>The Division Resurgence의 차별화 요소</strong>:<br />
-1. <strong>공식 프랜차이즈</strong>: Tom Clancy's The Division은 PC/콘솔 AAA 타이틀의 공식 모바일 스핀오프<br />
-2. <strong>광대한 오픈월드</strong>: 단순 경기장이 아닌 뉴욕 오픈월드 제공<br />
-3. <strong>다양한 플레이 모드</strong>: 스토리 캠페인, PvE, PvP, Dark Zone 종합<br />
-4. <strong>깊은 RPG 시스템</strong>: 5개 전문화, 광범위한 로팅 및 커스터마이제이션<br />
+<p><strong>The Division Resurgence의 차별화 요소</strong>:
+1. <strong>공식 프랜차이즈</strong>: Tom Clancy's The Division은 PC/콘솔 AAA 타이틀의 공식 모바일 스핀오프
+2. <strong>광대한 오픈월드</strong>: 단순 경기장이 아닌 뉴욕 오픈월드 제공
+3. <strong>다양한 플레이 모드</strong>: 스토리 캠페인, PvE, PvP, Dark Zone 종합
+4. <strong>깊은 RPG 시스템</strong>: 5개 전문화, 광범위한 로팅 및 커스터마이제이션
 5. <strong>현재 운영 중</strong>: Warzone Mobile 서비스 종료 후 모바일 AAA 슈터 공백 메우는 위치</p>
-<p><strong>경쟁사의 강점</strong>:<br />
-- <strong>Warzone Mobile</strong>: 서비스 종료로 인한 플레이어 흡수 기회<br />
+<p><strong>경쟁사의 강점</strong>:
+- <strong>Warzone Mobile</strong>: 서비스 종료로 인한 플레이어 흡수 기회
 - <strong>Arena Breakout</strong>: 높은 사실성, 전술적 깊이에서의 이분법적 경쟁</p>
 <hr />
 <h2>6. 앱 크기 및 요구사양</h2>
@@ -11606,9 +11397,9 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>ASO 영향</strong>:<br />
-- 대용량은 설치 진입장벽이 될 수 있으나, AAA 게임의 시각적/내용적 풍부함 약속으로 정당화 가능<br />
-- 초기 리뷰에서 용량 관련 불만은 예상되는 사항<br />
+<p><strong>ASO 영향</strong>:
+- 대용량은 설치 진입장벽이 될 수 있으나, AAA 게임의 시각적/내용적 풍부함 약속으로 정당화 가능
+- 초기 리뷰에서 용량 관련 불만은 예상되는 사항
 - 점진적 다운로드 시스템(1.6-3GB 초기 후 6-10GB 추가)은 UX를 개선하는 설계</p>
 <hr />
 <h2>7. 앱 연령 등급</h2>
@@ -11675,13 +11466,13 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tbody>
 </table>
 <h3>등급 분석</h3>
-<p><strong>등급 근거</strong>:<br />
-- <strong>폭력성</strong>: Third-person 슈터 게임으로 현대 전장 배경의 전투 장면 포함<br />
-- <strong>콘텐츠</strong>: 총기, 폭탄 등 무기 사용 확인<br />
+<p><strong>등급 근거</strong>:
+- <strong>폭력성</strong>: Third-person 슈터 게임으로 현대 전장 배경의 전투 장면 포함
+- <strong>콘텐츠</strong>: 총기, 폭탄 등 무기 사용 확인
 - <strong>서사</strong>: 도시 카오스, 조직범죄 세력(Cleaners, Rikers) 처치 narrative</p>
-<p><strong>ASO 영향</strong>:<br />
-- Mature 등급은 18+ 플레이어 타겟팅을 명확히 함<br />
-- 미성년자 접근 제한으로 인한 시장 규모 축소는 있으나, 경쟁작들(Warzone, Arena Breakout)도 유사 등급이므로 상대적 영향 제한적<br />
+<p><strong>ASO 영향</strong>:
+- Mature 등급은 18+ 플레이어 타겟팅을 명확히 함
+- 미성년자 접근 제한으로 인한 시장 규모 축소는 있으나, 경쟁작들(Warzone, Arena Breakout)도 유사 등급이므로 상대적 영향 제한적
 - 성인 중심 AAA 게임의 프리미엄 포지셔닝 강화</p>
 <hr />
 <h2>8. 데이터 출처 목록 (상세)</h2>
@@ -11889,9 +11680,9 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>출처 등급 정의</strong>:<br />
-- <strong>Tier 1 (공식)</strong>: 공식 앱스토어, Ubisoft 공식 채널<br />
-- <strong>Tier 2 (신뢰 제3자)</strong>: 게임 관련 미디어(GameDaily, TechRadar, Pocket Gamer 등), 전문 위키, 리뷰 사이트<br />
+<p><strong>출처 등급 정의</strong>:
+- <strong>Tier 1 (공식)</strong>: 공식 앱스토어, Ubisoft 공식 채널
+- <strong>Tier 2 (신뢰 제3자)</strong>: 게임 관련 미디어(GameDaily, TechRadar, Pocket Gamer 등), 전문 위키, 리뷰 사이트
 - <strong>Tier 3 (비공식)</strong>: 개인 블로그, 단일 소스 커뮤니티 정보</p>
 <hr />
 <h2>핵심 발견 요약</h2>
@@ -12036,18 +11827,19 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <li><strong>교차검증 수준</strong>: 주요 항목 Tier 1-2 기준 검증 완료</li>
 <li><strong>한계</strong>: 앱스토어 직접 접근 차단으로 인한 스크린샷, 프로모션 영상 등 UX 요소 정확 확인 불가</li>
 </ul>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-
-<!-- ═══════════ 검증 문서 ═══════════ -->
-
-    <section class="detail-section verify-section" id="verify-V1">
-      <span class="section-badge badge-verify">검증 문서</span>
-      <h1>The Division Resurgence 런칭 성과 분석 - 검증 리포트</h1>
-<p><strong>검증 에이전트</strong>: Claude (독립 검증)<br />
-<strong>검증 완료일</strong>: 2026년 4월 7일<br />
-<strong>검증 대상</strong>: 12개 독립 결과물(A~L) + 통합 리서치 로그<br />
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-verify-V1" style="display:none;">
+<div class="page-header verify-header">
+  <span class="page-badge badge-verify">검증 문서</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>The Division Resurgence 런칭 성과 분석 - 검증 리포트</h1>
+<p><strong>검증 에이전트</strong>: Claude (독립 검증)
+<strong>검증 완료일</strong>: 2026년 4월 7일
+<strong>검증 대상</strong>: 12개 독립 결과물(A~L) + 통합 리서치 로그
 <strong>검증 방식</strong>: AEGIS 방식 3점 품질 점검 + 16항목 오류 필터링</p>
 <hr />
 <h2>I. AEGIS 방식 3점 품질 점검 결과</h2>
@@ -12163,7 +11955,7 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>통과 기준</strong>: 12개 파일 모두 존재 + 핵심 발견 요약 작성 완료<br />
+<p><strong>통과 기준</strong>: 12개 파일 모두 존재 + 핵심 발견 요약 작성 완료
 <strong>검증 결과</strong>: ✅ <strong>통과</strong> (12/12 완벽)</p>
 <h4>1.2 핵심 발견 요약 품질 검토</h4>
 <table>
@@ -12263,7 +12055,7 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>평가 기준</strong>: 구체성 ≥ 중, 정량화 ≥ 30%, 출처 명시<br />
+<p><strong>평가 기준</strong>: 구체성 ≥ 중, 정량화 ≥ 30%, 출처 명시
 <strong>검증 결과</strong>: ✅ <strong>통과</strong> (모든 문서 기준 충족)</p>
 <hr />
 <h3>점검 2: Hallucination 체크</h3>
@@ -12314,11 +12106,11 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 </tr>
 </tbody>
 </table>
-<p><strong>미명시 수치 분석</strong>:<br />
-1. "약 3년 4개월" (A) - 명확히 "약"으로 표기됨 ✅<br />
-2. "약 50%" (일부) - "약"으로 표기되어 추정 명확 ✅<br />
+<p><strong>미명시 수치 분석</strong>:
+1. "약 3년 4개월" (A) - 명확히 "약"으로 표기됨 ✅
+2. "약 50%" (일부) - "약"으로 표기되어 추정 명확 ✅
 3. "추정" 표시된 경우 - 모두 명확히 표기됨 ✅</p>
-<p><strong>Hallucination 검출</strong>: 0건<br />
+<p><strong>Hallucination 검출</strong>: 0건
 <strong>검증 결과</strong>: ✅ <strong>통과</strong> (허위 정보 없음, 추정치는 명시)</p>
 <h4>2.2 출처 신뢰도 분포</h4>
 <table>
@@ -12982,8 +12774,8 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <h3>카테고리 D: 출처 신뢰성</h3>
 <h4>항목 12: 출처 순환 참조 여부</h4>
 <p><strong>검증 기준</strong>: 같은 출처를 서로 인용하지 않았는가?</p>
-<p><strong>분석</strong>: 12개 문서에서 추적한 출처 435개 중 순환 참조 사례 검색<br />
-- Ubisoft 공식 발표 (원본) → 게임 매체 (인용) → 위키 (재인용): 추적됨<br />
+<p><strong>분석</strong>: 12개 문서에서 추적한 출처 435개 중 순환 참조 사례 검색
+- Ubisoft 공식 발표 (원본) → 게임 매체 (인용) → 위키 (재인용): 추적됨
 - 하지만 원본 출처 항상 명시되어 순환의 오류 없음</p>
 <p><strong>검증 결과</strong>: ✅ <strong>통과</strong> (순환 참조 오류 0건)</p>
 <h4>항목 13: 유튜브 스폰서 vs 오가닉 구분</h4>
@@ -13201,24 +12993,24 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <p>모든 12개 문서가 AEGIS 검증과 16항목 오류 필터링을 완벽히 통과했습니다.</p>
 <h3>4.2 경미 문제점 (개선 권장)</h3>
 <h4>개선 1: 한국 커뮤니티 데이터 보강</h4>
-<p><strong>현황</strong>: G(마케팅), C(리뷰) 문서에서 한국 커뮤니티 피드백 제한적<br />
-<strong>권고</strong>: 루리웹/인벤/디시 등 한국 커뮤니티 정성 분석 추가<br />
-<strong>우선순위</strong>: 중간<br />
+<p><strong>현황</strong>: G(마케팅), C(리뷰) 문서에서 한국 커뮤니티 피드백 제한적
+<strong>권고</strong>: 루리웹/인벤/디시 등 한국 커뮤니티 정성 분석 추가
+<strong>우선순위</strong>: 중간
 <strong>예상 영향</strong>: 한국 시장 이해도 향상</p>
 <h4>개선 2: 정확 매출 데이터 보완</h4>
-<p><strong>현황</strong>: B 문서에서 정확 매출 "미확인" 표기<br />
-<strong>권고</strong>: Sensor Tower/data.ai 구독 또는 Ubisoft 공식 공시 대기<br />
-<strong>우선순위</strong>: 높음<br />
+<p><strong>현황</strong>: B 문서에서 정확 매출 "미확인" 표기
+<strong>권고</strong>: Sensor Tower/data.ai 구독 또는 Ubisoft 공식 공시 대기
+<strong>우선순위</strong>: 높음
 <strong>예상 시점</strong>: Q4 FY26 재무 보고(2026년 6월)</p>
 <h4>개선 3: 지역별 DAU/MAU 추적</h4>
-<p><strong>현황</strong>: H 문서에서 지역별 활성 유저 "미확인"<br />
-<strong>권고</strong>: 분기별 모니터링 시작<br />
-<strong>우선순위</strong>: 중간<br />
+<p><strong>현황</strong>: H 문서에서 지역별 활성 유저 "미확인"
+<strong>권고</strong>: 분기별 모니터링 시작
+<strong>우선순위</strong>: 중간
 <strong>예상 시작</strong>: 2026년 5월</p>
 <h4>개선 4: 메타크리틱 점수 추적</h4>
-<p><strong>현황</strong>: C 문서에서 메타크리틱 "미집계"<br />
-<strong>권고</strong>: 2주 후 다시 확인<br />
-<strong>우선순위</strong>: 낮음<br />
+<p><strong>현황</strong>: C 문서에서 메타크리틱 "미집계"
+<strong>권고</strong>: 2주 후 다시 확인
+<strong>우선순위</strong>: 낮음
 <strong>예상 완성</strong>: 2026년 4월 중순</p>
 <hr />
 <h2>V. 검증 에이전트의 최종 의견</h2>
@@ -13235,17 +13027,17 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <h4>신뢰도 등급</h4>
 <p><strong>최종 신뢰도</strong>: ⭐⭐⭐⭐⭐ <strong>A+ (최상)</strong></p>
 <h3>5.2 사용 권장사항</h3>
-<p><strong>적극 활용 권장</strong> (신뢰도 A 이상):<br />
-- 타임라인 정보 (발표 및 마일스톤)<br />
-- 게임 기술 사양 (엔진, 요구사양)<br />
-- 수익화 모델 상세<br />
-- 프랜차이즈 시너지 분석<br />
-- 개발 조직 구성<br />
+<p><strong>적극 활용 권장</strong> (신뢰도 A 이상):
+- 타임라인 정보 (발표 및 마일스톤)
+- 게임 기술 사양 (엔진, 요구사양)
+- 수익화 모델 상세
+- 프랜차이즈 시너지 분석
+- 개발 조직 구성
 - 마케팅 성과 (유튜브, 매체)</p>
-<p><strong>보완 데이터 필요</strong> (신뢰도 B):<br />
-- 정확한 매출액 (공개 대기)<br />
-- 정확한 다운로드 수 (공개 대기)<br />
-- 지역별 상세 성과 (분석기관)<br />
+<p><strong>보완 데이터 필요</strong> (신뢰도 B):
+- 정확한 매출액 (공개 대기)
+- 정확한 다운로드 수 (공개 대기)
+- 지역별 상세 성과 (분석기관)
 - 장기 추이 (3~6개월 필요)</p>
 <h3>5.3 추가 조사 권고</h3>
 <table>
@@ -13288,15 +13080,15 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <h2>VI. 검증 완료 선언</h2>
 <h3>검증 결론</h3>
 <p>본 독립 검증 에이전트는 다음을 확인합니다:</p>
-<p>✅ <strong>12개 독립 결과물(A~L)이 AEGIS 방식 3점 품질 점검을 통과했습니다.</strong><br />
-- 핵심 정보 누락: 없음<br />
-- Hallucination: 없음 (추정치는 명시)<br />
+<p>✅ <strong>12개 독립 결과물(A~L)이 AEGIS 방식 3점 품질 점검을 통과했습니다.</strong>
+- 핵심 정보 누락: 없음
+- Hallucination: 없음 (추정치는 명시)
 - 연계성 문제: 없음</p>
-<p>✅ <strong>16항목 오류 필터링을 100% 통과했습니다.</strong><br />
-- 시점/단위 오류: 0건<br />
-- 범위 혼동: 0건<br />
-- 정보 정확성: 완벽<br />
-- 출처 신뢰성: 우수<br />
+<p>✅ <strong>16항목 오류 필터링을 100% 통과했습니다.</strong>
+- 시점/단위 오류: 0건
+- 범위 혼동: 0건
+- 정보 정확성: 완벽
+- 출처 신뢰성: 우수
 - 분류 정확성: 완전</p>
 <p>✅ <strong>최종 신뢰도 등급: A+ (최상)</strong></p>
 <h3>검증 증명서</h3>
@@ -13307,17 +13099,21 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 - 최종 평가: ✅ 통과 (A+ 신뢰도)
 </code></pre>
 <hr />
-<p><strong>검증 에이전트 서명</strong>: Claude<br />
-<strong>검증 완료일</strong>: 2026년 4월 7일<br />
+<p><strong>검증 에이전트 서명</strong>: Claude
+<strong>검증 완료일</strong>: 2026년 4월 7일
 <strong>신뢰도 등급</strong>: ⭐⭐⭐⭐⭐ <strong>A+ (최상)</strong></p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
-    <section class="detail-section verify-section" id="verify-V2">
-      <span class="section-badge badge-verify">검증 문서</span>
-      <h1>The Division Resurgence 런칭 성과 분석 - 통합 리서치 로그</h1>
-<p><strong>검증 에이전트 작성일</strong>: 2026년 4월 7일<br />
-<strong>분석 기준일</strong>: 2026년 3월 31일(출시) ~ 2026년 4월 7일(출시 후 1주)<br />
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
+<div class="page" id="page-verify-V2" style="display:none;">
+<div class="page-header verify-header">
+  <span class="page-badge badge-verify">검증 문서</span>
+  <div class="page-back"><span class="back-link" onclick="showPage('main')">&larr; 종합 보고서로 돌아가기</span></div>
+</div>
+<h1>The Division Resurgence 런칭 성과 분석 - 통합 리서치 로그</h1>
+<p><strong>검증 에이전트 작성일</strong>: 2026년 4월 7일
+<strong>분석 기준일</strong>: 2026년 3월 31일(출시) ~ 2026년 4월 7일(출시 후 1주)
 <strong>분석 대상</strong>: 12개 독립 결과물 (A~L)</p>
 <hr />
 <h2>1. 12개 독립 결과물 핵심 데이터 포인트 통합표</h2>
@@ -13604,11 +13400,11 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <hr />
 <h2>3. 핵심 신뢰도 평가</h2>
 <h3>3.1 출처 등급별 분포</h3>
-<p><strong>Tier 1 (공식/최신뢰)</strong>: 약 55%<br />
+<p><strong>Tier 1 (공식/최신뢰)</strong>: 약 55%
 - Ubisoft 공식 발표, 공식 페이지, 공식 로드맵, BusinessWire 보도, Ubisoft 재무보고서</p>
-<p><strong>Tier 2 (신뢰 매체/분석)</strong>: 약 35%<br />
+<p><strong>Tier 2 (신뢰 매체/분석)</strong>: 약 35%
 - Pocket Tactics, TheSixthAxis, Gamereactor, TechRadar, Wikipedia, Wiki, Reddit 커뮤니티</p>
-<p><strong>Tier 3 (단일/추정)</strong>: 약 10%<br />
+<p><strong>Tier 3 (단일/추정)</strong>: 약 10%
 - 개별 블로그, 커뮤니티 추정, App Store 리뷰 감정분석</p>
 <h3>3.2 교차검증 현황</h3>
 <table>
@@ -13825,58 +13621,63 @@ Elite Squad: 모든 IP 크로스오버 (통합 경험)
 <li><strong>균형잡힌 분석</strong>: 강점/약점 모두 균형있게 제시</li>
 </ol>
 <h3>7.2 데이터 활용 권장사항</h3>
-<p><strong>적극 활용 가능</strong>:<br />
-- 타임라인 정보 (출시 연기, 마일스톤)<br />
-- 게임 기술 스펙 (엔진, 요구사양)<br />
-- 수익화 모델 상세<br />
-- 프랜차이즈 시너지 분석<br />
+<p><strong>적극 활용 가능</strong>:
+- 타임라인 정보 (출시 연기, 마일스톤)
+- 게임 기술 스펙 (엔진, 요구사양)
+- 수익화 모델 상세
+- 프랜차이즈 시너지 분석
 - 개발 조직 구성</p>
-<p><strong>보완 필요</strong>:<br />
-- 정확한 매출/다운로드 수치 (공개 대기)<br />
-- 국가별 상세 성과 (분석기관 데이터 필요)<br />
+<p><strong>보완 필요</strong>:
+- 정확한 매출/다운로드 수치 (공개 대기)
+- 국가별 상세 성과 (분석기관 데이터 필요)
 - 장기 추이 데이터 (3~6개월 모니터링 필요)</p>
 <h3>7.3 검증 완료 선언</h3>
 <p><strong>본 검증 에이전트는 12개 독립 결과물이 AEGIS 방식 3점 품질 점검 및 16항목 오류 필터링을 모두 통과했음을 확인합니다.</strong></p>
 <hr />
-<p><strong>검증 에이전트 서명</strong>: Claude (독립 검증 에이전트)<br />
-<strong>검증 완료일</strong>: 2026년 4월 7일<br />
+<p><strong>검증 에이전트 서명</strong>: Claude (독립 검증 에이전트)
+<strong>검증 완료일</strong>: 2026년 4월 7일
 <strong>신뢰도 등급</strong>: <strong>A+ (최상)</strong></p>
-      <a class="back-top" href="#main-report">&uarr; 종합 보고서로 돌아가기</a>
-    </section>
-    
+<div class="page-footer-nav">
+  <span class="btn-back" onclick="showPage('main')">&larr; 종합 보고서</span>
+</div>
+</div>
 
 </main>
 </div>
 
-<footer style="max-width:1200px;margin:0 auto 40px;padding:24px 32px;text-align:center;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);">
+<footer class="report-footer">
   <p><strong>문서 작성일:</strong> 2026.04.07 &nbsp;|&nbsp; <strong>분석 기간:</strong> 2026.03.31 ~ 2026.04.07 (출시 후 1주)</p>
-  <p><strong>포함 문서:</strong> 종합 보고서 1건 + 개별 상세 분석 12건(A~L) + 검증 보고서 2건 = 총 15건</p>
-  <p><strong>신뢰도:</strong> 공식 발표 기반 65% + 신뢰 매체 30% + 내부 데이터 필요 5%</p>
+  <p><strong>포함:</strong> 종합 보고서 + 개별 분석 12건(A~L) + 검증 2건 = 15건</p>
 </footer>
 
 <script>
-// Sidebar active state on scroll
-(function() {
-  const links = document.querySelectorAll('.sidebar a');
-  const sections = [];
-  links.forEach(link => {
-    const id = link.getAttribute('href').slice(1);
-    const el = document.getElementById(id);
-    if (el) sections.push({ link, el });
-  });
-
-  function onScroll() {
-    let current = sections[0];
-    for (const s of sections) {
-      if (s.el.getBoundingClientRect().top <= 120) current = s;
-    }
-    links.forEach(l => l.classList.remove('active'));
-    if (current) current.link.classList.add('active');
+function showPage(pageId) {
+  // Hide all pages
+  document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+  // Show target
+  const target = document.getElementById('page-' + pageId);
+  if (target) {
+    target.style.display = 'block';
+    window.scrollTo(0, 0);
   }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-})();
+  // Update sidebar + mobile active
+  document.querySelectorAll('.sidebar .nav-item, .mob-tab').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === pageId);
+  });
+  // Update nav-code colors
+  document.querySelectorAll('.nav-item').forEach(a => {
+    const code = a.querySelector('.nav-code');
+    if (code) {
+      if (a.classList.contains('active')) {
+        code.style.background = 'var(--accent)';
+        code.style.color = '#fff';
+      } else {
+        code.style.background = '#eee';
+        code.style.color = 'var(--text-sec)';
+      }
+    }
+  });
+}
 </script>
 
 </body>
